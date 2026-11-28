@@ -314,10 +314,10 @@
   "team": "DET",
   "number": 23
  },
- "8480879": {
-  "name": "Jacob Bernard-Docker",
+ "8480196": {
+  "name": "Jacob Bryson",
   "team": "DET",
-  "number": 25
+  "number": 78
  },
  "8475279": {
   "name": "Ben Chiarot",
@@ -778,6 +778,11 @@
   "name": "Nikita Kucherov",
   "team": "TBL",
   "number": 86
+ },
+ "8482518": {
+  "name": "Lucas Mercuri",
+  "team": "TBL",
+  "number": 75
  },
  "8481624": {
   "name": "Ilya Mikheyev",
@@ -2059,6 +2064,11 @@
   "team": "CHI",
   "number": 91
  },
+ "8482172": {
+  "name": "Landon Slaggert",
+  "team": "CHI",
+  "number": 84
+ },
  "8482062": {
   "name": "Cole Smith",
   "team": "CHI",
@@ -2243,6 +2253,11 @@
   "name": "Mackenzie Blackwood",
   "team": "COL",
   "number": 39
+ },
+ "8481529": {
+  "name": "Trent Miner",
+  "team": "COL",
+  "number": 50
  },
  "8475809": {
   "name": "Scott Wedgewood",
@@ -3064,11 +3079,6 @@
   "team": "ANA",
   "number": 95
  },
- "8484201": {
-  "name": "Nico Myatovic",
-  "team": "ANA",
-  "number": 48
- },
  "8481754": {
   "name": "Nikita Nesterenko",
   "team": "ANA",
@@ -3654,6 +3664,11 @@
   "team": "SEA",
   "number": 31
  },
+ "8483668": {
+  "name": "Nikke Kokko",
+  "team": "SEA",
+  "number": 39
+ },
  "8484801": {
   "name": "Macklin Celebrini",
   "team": "SJS",
@@ -3853,6 +3868,11 @@
   "name": "Marco Rossi",
   "team": "VAN",
   "number": 23
+ },
+ "8481163": {
+  "name": "Chase Wouters",
+  "team": "VAN",
+  "number": 21
  },
  "8478465": {
   "name": "Guillaume Brisebois",
