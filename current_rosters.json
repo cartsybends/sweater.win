@@ -1524,11 +1524,6 @@
   "team": "NYR",
   "number": 10
  },
- "8481704": {
-  "name": "Juuso Parssinen",
-  "team": "NYR",
-  "number": 71
- },
  "8484210": {
   "name": "Gabe Perreault",
   "team": "NYR",
@@ -1994,6 +1989,11 @@
   "team": "WSH",
   "number": 79
  },
+ "8483532": {
+  "name": "Clay Stevenson",
+  "team": "WSH",
+  "number": 33
+ },
  "8480313": {
   "name": "Logan Thompson",
   "team": "WSH",
@@ -2134,11 +2134,6 @@
   "team": "COL",
   "number": 34
  },
- "8484149": {
-  "name": "Gavin Brindley",
-  "team": "COL",
-  "number": 54
- },
  "8486171": {
   "name": "T.J. Hughes",
   "team": "COL",
@@ -2253,11 +2248,6 @@
   "name": "Mackenzie Blackwood",
   "team": "COL",
   "number": 39
- },
- "8481529": {
-  "name": "Trent Miner",
-  "team": "COL",
-  "number": 50
  },
  "8475809": {
   "name": "Scott Wedgewood",
@@ -2613,11 +2603,6 @@
   "name": "Jayden Struble",
   "team": "NSH",
   "number": 3
- },
- "8482806": {
-  "name": "William Trudeau",
-  "team": "NSH",
-  "number": 85
  },
  "8482482": {
   "name": "Adam Wilsby",
@@ -3313,6 +3298,11 @@
   "name": "Filip Hallander",
   "team": "EDM",
   "number": 19
+ },
+ "8483455": {
+  "name": "Isaac Howard",
+  "team": "EDM",
+  "number": 53
  },
  "8475786": {
   "name": "Zach Hyman",
