@@ -3840,6 +3840,7 @@ TEMPLATE = r'''<!DOCTYPE html>
     <small class="po-source-credit">Playoff Picture advanced hockey data: <a href="https://moneypuck.com/data.htm" target="_blank" rel="noopener">MoneyPuck.com</a> · Sportsbook quotes and injury reports via <a href="https://www.espn.com/nhl/" target="_blank" rel="noopener">ESPN</a> · Starter news via <a href="https://www.rotowire.com/rss/" target="_blank" rel="noopener">RotoWire RSS</a>.</small>
     <small class="creator">Sweater was made by <strong>Carter George</strong>. Questions or inquiries? Reach out at <a href="mailto:wristshotstudios@gmail.com">wristshotstudios@gmail.com</a>.</small>
     <small>Sweater is a fan-made game and is not affiliated with or endorsed by the NHL or its teams. NHL, team names, logos and player images are the property of the NHL and its teams.</small>
+    <small><a href="privacy.html">Privacy Policy</a></small>
   </footer>
 </main>
 
@@ -14609,6 +14610,7 @@ def main():
     out = Path(args.out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
+    shutil.copy2(HERE / "static" / "privacy.html", out.parent / "privacy.html")
     copy_face_swap_media(out.parent, face_swap_puzzles)
     copy_goal_media(out.parent, goal_clips)
     copy_trophy_images(out.parent, trophy_images)

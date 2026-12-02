@@ -12,6 +12,7 @@ on:
       - "analytics/**"
       - "refresh_current_teams.py"
       - "make_preview_shell.py"
+      - "static/privacy.html"
       - "static/who-scored/**"
       - "static/shootout/**"
       - "static/trophies/**"
