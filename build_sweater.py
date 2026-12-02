@@ -2003,6 +2003,7 @@ TEMPLATE = r'''<!DOCTYPE html>
   .foot .creator strong { color: var(--fg); font-weight: 650; }
   .foot .creator a { color: var(--link); text-decoration: none; }
   .foot .creator a:hover { text-decoration: underline; }
+  .privacy-link { color: var(--link); text-underline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
     td { transition: background .3s; }
     .newrow { animation: rowin .35s cubic-bezier(.2,.8,.2,1) both; }
@@ -2618,6 +2619,7 @@ TEMPLATE = r'''<!DOCTYPE html>
   .welcomeactions { display: grid; gap: 8px; margin-top: 20px; }
   .welcomeactions .btn { width: 100%; margin: 0; }
   .welcomeskip { margin-top: 12px; color: var(--muted); }
+  .welcomecard .privacy-link { display: inline-block; margin-top: 8px; font-size: 12px; }
   .cudecades { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; max-width: 980px; margin: 12px auto 4px; }
   .cudecade { min-width: 0; padding: 8px 9px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--panel) 86%, transparent); }
   .cudecade b, .cudecade small { display: block; }
@@ -3840,7 +3842,7 @@ TEMPLATE = r'''<!DOCTYPE html>
     <small class="po-source-credit">Playoff Picture advanced hockey data: <a href="https://moneypuck.com/data.htm" target="_blank" rel="noopener">MoneyPuck.com</a> · Sportsbook quotes and injury reports via <a href="https://www.espn.com/nhl/" target="_blank" rel="noopener">ESPN</a> · Starter news via <a href="https://www.rotowire.com/rss/" target="_blank" rel="noopener">RotoWire RSS</a>.</small>
     <small class="creator">Sweater was made by <strong>Carter George</strong>. Questions or inquiries? Reach out at <a href="mailto:wristshotstudios@gmail.com">wristshotstudios@gmail.com</a>.</small>
     <small>Sweater is a fan-made game and is not affiliated with or endorsed by the NHL or its teams. NHL, team names, logos and player images are the property of the NHL and its teams.</small>
-    <small><a href="privacy.html">Privacy Policy</a></small>
+    <small><a class="privacy-link" href="privacy.html">Privacy Policy</a></small>
   </footer>
 </main>
 
@@ -3975,6 +3977,7 @@ TEMPLATE = r'''<!DOCTYPE html>
       <button type="button" class="btn ghost" data-welcome-library>Browse all games</button>
     </div>
     <button type="button" class="linkbtn welcomeskip" data-close>I'll explore on my own</button>
+    <div><a class="privacy-link" href="privacy.html">Privacy Policy</a></div>
   </div>
 </div>
 
