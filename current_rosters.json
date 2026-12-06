@@ -1,9 +1,4 @@
 {
- "8482213": {
-  "name": "Riley Duran",
-  "team": "BOS",
-  "number": 62
- },
  "8479987": {
   "name": "Morgan Geekie",
   "team": "BOS",
@@ -279,6 +274,11 @@
   "team": "DET",
   "number": 17
  },
+ "8484160": {
+  "name": "Nate Danielson",
+  "team": "DET",
+  "number": 29
+ },
  "8479337": {
   "name": "Alex DeBrincat",
   "team": "DET",
@@ -313,11 +313,6 @@
   "name": "Lucas Raymond",
   "team": "DET",
   "number": 23
- },
- "8480196": {
-  "name": "Jacob Bryson",
-  "team": "DET",
-  "number": 78
  },
  "8475279": {
   "name": "Ben Chiarot",
@@ -793,6 +788,11 @@
   "name": "Sam O'Reilly",
   "team": "TBL",
   "number": 23
+ },
+ "8481592": {
+  "name": "Jakob Pelletier",
+  "team": "TBL",
+  "number": 22
  },
  "8478010": {
   "name": "Brayden Point",
@@ -1479,11 +1479,6 @@
   "team": "NYR",
   "number": 28
  },
- "8477320": {
-  "name": "Anton Blidh",
-  "team": "NYR",
-  "number": 25
- },
  "8482877": {
   "name": "Jaroslav Chmelar",
   "team": "NYR",
@@ -1563,6 +1558,11 @@
   "name": "Mika Zibanejad",
   "team": "NYR",
   "number": 93
+ },
+ "8481743": {
+  "name": "Marc Del Gaizo",
+  "team": "NYR",
+  "number": 27
  },
  "8480434": {
   "name": "Sean Durzi",
@@ -1728,6 +1728,11 @@
   "name": "Cam York",
   "team": "PHI",
   "number": 8
+ },
+ "8482783": {
+  "name": "Aleksei Kolosov",
+  "team": "PHI",
+  "number": 35
  },
  "8478435": {
   "name": "Dan Vladar",
@@ -2249,6 +2254,11 @@
   "team": "COL",
   "number": 39
  },
+ "8484996": {
+  "name": "Ilya Nabokov",
+  "team": "COL",
+  "number": 30
+ },
  "8475809": {
   "name": "Scott Wedgewood",
   "team": "COL",
@@ -2544,6 +2554,11 @@
   "team": "NSH",
   "number": 81
  },
+ "8475799": {
+  "name": "Nino Niederreiter",
+  "team": "NSH",
+  "number": 28
+ },
  "8475158": {
   "name": "Ryan O'Reilly",
   "team": "NSH",
@@ -2583,11 +2598,6 @@
   "name": "Roman Josi",
   "team": "NSH",
   "number": 59
- },
- "8480950": {
-  "name": "Ilya Lyubushkin",
-  "team": "NSH",
-  "number": 46
  },
  "8480246": {
   "name": "Nick Perbix",
@@ -2918,11 +2928,6 @@
   "name": "Vladislav Namestnikov",
   "team": "WPG",
   "number": 7
- },
- "8475799": {
-  "name": "Nino Niederreiter",
-  "team": "WPG",
-  "number": 62
  },
  "8482149": {
   "name": "Cole Perfetti",
@@ -3319,6 +3324,11 @@
   "team": "EDM",
   "number": 42
  },
+ "8482759": {
+  "name": "Viljami Marjala",
+  "team": "EDM",
+  "number": 57
+ },
  "8478402": {
   "name": "Connor McDavid",
   "team": "EDM",
@@ -3569,11 +3579,6 @@
   "team": "SEA",
   "number": 38
  },
- "8485383": {
-  "name": "Jake O'Brien",
-  "team": "SEA",
-  "number": 44
- },
  "8482713": {
   "name": "Mackie Samoskevich",
   "team": "SEA",
@@ -3753,11 +3758,6 @@
   "name": "Dmitry Orlov",
   "team": "SJS",
   "number": 9
- },
- "8484421": {
-  "name": "Eric Pohlkamp",
-  "team": "SJS",
-  "number": 48
  },
  "8476885": {
   "name": "Jacob Trouba",
@@ -3948,11 +3948,6 @@
   "name": "Tomas Hertl",
   "team": "VGK",
   "number": 48
- },
- "8482125": {
-  "name": "Alexander Holtz",
-  "team": "VGK",
-  "number": 10
  },
  "8479353": {
   "name": "Brett Howden",
