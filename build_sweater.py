@@ -11454,7 +11454,7 @@ function startBestOf(t, h, initial = false) {
     function draw(reveal = false, lastFound = null) {
       $("teamBestList").innerHTML = leaders.map((p, i) => {
         const hit = found.has(p.id), show = hit || reveal;
-        const details = hit ? bestPlayerDetails(p) : "";
+        const details = show ? bestPlayerDetails(p) : "";
         return `<li class="${hit ? "found" : reveal ? "revealed" : ""}${p.id === lastFound ? " just-found" : ""}">
           <span class="best-rankface"><span>${i + 1}</span>${show ? `${headshot(p)}<em>#${i + 1}</em>` : ""}</span>
           <div><div class="best-player"><b>${show ? esc(p.name) : "???"}</b>${details ? `<span class="best-player-meta">${esc(details)}</span>` : ""}</div><small>${period} · ${unit}</small></div>

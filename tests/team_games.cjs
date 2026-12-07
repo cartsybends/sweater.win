@@ -267,4 +267,36 @@ test('Best Of lets players tied at the cutoff fill open slots', () => {
   found.add(3);
   assert.equal(board.bestGuessSlot(leaders, found, players[5], 'goals'), -1);
 });
+test('Giving up reveals nationality and position on all five Team and League Best Of answers', () => {
+  const source = fs.readFileSync('build_sweater.py', 'utf8');
+  const players = Array.from({length: 5}, (_, i) => ({
+    id: i + 1, name: `Player ${i + 1}`, team: 'VAN', pos: 'C', y: 2025, points: 10 - i,
+  }));
+  const history = {career: players, years: [2025], bySeason: new Map([[2025, players]])};
+  for (const team of ['VAN', '']) {
+    const elements = new Map();
+    const $ = id => {
+      if (!elements.has(id)) elements.set(id, {addEventListener() {}, focus() {}, classList: {remove() {}, toggle() {}}});
+      return elements.get(id);
+    };
+    let choosePlayer;
+    const board = vm.createContext({
+      $, teamMiniCleanup() {}, clearTimeout, store: {get() {}}, esc: String, seasonText: String,
+      teamFullName: () => 'Vancouver Canucks', teamModeShell() {}, teamSearchMarkup: () => '', paintQuestionProgress() {},
+      makeTeamSearch(_input, _options, _history, choose) { choosePlayer = choose; },
+      TEAMS: {VAN: []}, HISTORIC_LOGOS: {}, logo: () => '', teamHistHeadshot: () => '',
+      BEST_NATIONALITIES: Object.fromEntries(players.map(p => [p.id, 'CAN'])),
+      countryName: () => 'Canada', POS_LABELS: {C: 'Centre'},
+    });
+    vm.runInContext(source.slice(source.indexOf('const BEST_STATS'), source.indexOf('function teamStatCells(')), board);
+    board.startBestOf(team, history);
+    const list = $('teamBestList');
+    assert.doesNotMatch(list.innerHTML, /best-player-meta/);
+    choosePlayer(players[0]);
+    const details = /class="best-player-meta">Canada · Centre</g;
+    assert.equal([...list.innerHTML.matchAll(details)].length, 1);
+    $('teamBestGive').onclick();
+    assert.equal([...list.innerHTML.matchAll(details)].length, 5, team || 'league');
+  }
+});
 console.log(`${checks} team game checks passed.`);
