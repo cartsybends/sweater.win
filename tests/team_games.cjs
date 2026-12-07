@@ -232,4 +232,39 @@ test('Team versus Team counts stats up and rolls heights without rapid text repl
   const markup=leaving.$('htB').innerHTML;leaving.run('game="classic"');[...leaving.timers.values()][0].fn();
   assert.equal(leaving.$('htB').innerHTML,markup);
 });
+test('League Best Of uses full regular-season and career totals with one row per player', () => {
+  const source = fs.readFileSync('build_sweater.py', 'utf8');
+  const snapshot = JSON.parse(fs.readFileSync('static/team-games/league-best.json', 'utf8'));
+  const league = vm.createContext({norm: name => name.toLowerCase(), seasonText: String});
+  vm.runInContext(source.slice(source.indexOf('const BEST_STATS'), source.indexOf('let leagueBestHistoryPromise')), league);
+  const h = league.leagueBestHistory(snapshot);
+  assert(h.bySeason.has(1917));
+  assert(!h.bySeason.has(2004));
+  for (const [year, rows] of h.bySeason) {
+    assert.equal(new Set(rows.map(p => p.id)).size, rows.length, String(year));
+    if (year < 2005) assert(rows.every(p => p.hits === 0 && p.blocks === 0), String(year));
+  }
+  const traded = h.bySeason.get(2023).find(p => p.name === 'Elias Lindholm');
+  assert.equal(traded.gp, 75);
+  assert.equal(traded.points, 44);
+  const career = name => h.career.find(p => p.name === name);
+  assert.equal(career('Wayne Gretzky').points, 2857);
+  assert.equal(career('Patrick Marleau').gp, 1779);
+  assert.equal(career('Martin Brodeur').wins, 691);
+  assert.equal(career('Cal Clutterbuck').hits, 4029);
+  assert.equal(snapshot.players[career('Martin Brodeur').id][2], 'CAN');
+});
+test('Best Of lets players tied at the cutoff fill open slots', () => {
+  const source = fs.readFileSync('build_sweater.py', 'utf8');
+  const board = vm.createContext({});
+  vm.runInContext(source.slice(source.indexOf('function bestGuessSlot('), source.indexOf('function startTeamBest(')), board);
+  const players = [20, 19, 18, 18, 18, 18, 17].map((goals, id) => ({id, goals}));
+  const leaders = players.slice(0, 5);
+  const found = new Set([4]);
+  assert.equal(board.bestGuessSlot(leaders, found, players[5], 'goals'), 3);
+  assert.equal(board.bestGuessSlot(leaders, found, players[6], 'goals'), -1);
+  found.add(2);
+  found.add(3);
+  assert.equal(board.bestGuessSlot(leaders, found, players[5], 'goals'), -1);
+});
 console.log(`${checks} team game checks passed.`);

@@ -1255,6 +1255,8 @@ TEMPLATE = r'''<!DOCTYPE html>
   .teammode b, .teammode small { display: block; }
   .teammode b { font-size: 16px; }
   .teammode small { margin-top: 5px; color: var(--muted); line-height: 1.4; }
+  .league-best-card { width: 100%; min-height: 76px; }
+  #teamsBody > .league-best-card { margin-top: 16px; }
   .teammode em { display: inline-block; margin-bottom: 8px; padding: 4px 7px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-size: 9px; font-style: normal; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
   .teammodepanel { margin-top: 16px; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
   .teammodepanel h3 { margin: 0 0 5px; font-size: 20px; }
@@ -1268,7 +1270,9 @@ TEMPLATE = r'''<!DOCTYPE html>
   .teamleaderlist li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; min-height: 50px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--cell); }
   .teamleaderlist li.found { border-color: var(--hit); background: color-mix(in srgb, var(--hit) 10%, var(--cell)); }
   .teamleaderlist .rank { color: var(--muted); font-weight: 800; text-align: center; }
-  .teamleaderlist b { display: block; font-size: 14px; }
+  .teamleaderlist b { font-size: 14px; }
+  .teamleaderlist .best-player { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+  .teamleaderlist .best-player-meta { color: var(--muted); font-size: 11px; }
   .teamleaderlist small { display: block; margin-top: 1px; color: var(--muted); font-size: 11px; }
   .teamleaderlist strong { font-variant-numeric: tabular-nums; font-size: 18px; }
   .teamleaderlist .best-rankface { position: relative; display: grid; width: 38px; height: 38px; place-items: center; justify-self: center; border-radius: 50%; background: color-mix(in srgb, var(--fg) 7%, transparent); color: var(--muted); font-size: 13px; font-weight: 850; overflow: visible; }
@@ -3229,6 +3233,7 @@ TEMPLATE = r'''<!DOCTYPE html>
       <span><b>Dive into team based games!</b><small>Pick your team and test how deep your franchise knowledge goes — seasons, leaders, rosters and history.</small><strong>Choose a team →</strong></span>
       <span class="teamlogos" id="teamLogoMosaic" aria-hidden="true"></span>
     </button>
+    <button type="button" class="teammode league-best-card" data-open="league-best"><b>League Best Of</b><small>Name the NHL’s top five in points, goals, hits and more.</small></button>
     <div class="sweater-tools-home"><button type="button" class="pp-home" data-open="projections"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M5 15l5-5 4 3 6-9m-5 0h5v5"/></svg></span><span class="pp-home-copy"><small>SWEATER TOOLS</small><b>Point Projections</b><small>Compare NHL players, explore an 84-game pace, or calculate your own.</small></span><strong aria-hidden="true">↗</strong></button><button type="button" class="pp-home" data-open="playoffs"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v6m-4 2h8"/></svg></span><span class="pp-home-copy"><small>SWEATER TOOLS</small><b>Playoff Picture</b><small>Follow every team's chances, from the playoff race to lifting the Cup.</small></span><strong aria-hidden="true">↗</strong></button></div>
     <section class="edgehome" aria-labelledby="edgeHomeTitle">
       <div class="edgehomehead">
@@ -4023,6 +4028,7 @@ const TEAM_IDS = { ANA:24,BOS:6,BUF:7,CGY:20,CAR:12,CHI:16,COL:21,CBJ:29,DAL:25,
 const TEAM_START = { ANA:1993,BOS:1924,BUF:1970,CGY:1980,CAR:1997,CHI:1926,COL:1995,CBJ:2000,DAL:1993,DET:1926,EDM:1979,FLA:1993,LAK:1967,MIN:2000,MTL:1917,NSH:1998,NJD:1982,NYI:1972,NYR:1926,OTT:1992,PHI:1967,PIT:1967,SJS:1991,SEA:2021,STL:1967,TBL:1992,TOR:1917,UTA:2024,VAN:1970,VGK:2017,WSH:1974,WPG:2011 };
 const TEAM_CAREERS = /*__TEAM_CAREERS__*/[];
 const TEAM_HISTORY = /*__TEAM_HISTORY__*/{}; // compact historical regular-season rows, built server-side
+const BEST_NATIONALITIES = /*__BEST_NATIONALITIES__*/{};
 const TEAM_DIV_ORDER = ["A","M","C","P"];
 const BYID = new Map([...ROSTER_PLAYERS, ...PLAYERS].map(p => [p.id, p]));
 const EDGE_BYID = new Map(EDGE_DATA.map(e => [Number(e.id), e]));
@@ -4989,7 +4995,8 @@ const COUNTRY_NAMES = {
   NLD: "the Netherlands", POL: "Poland", ITA: "Italy", JPN: "Japan", KOR: "South Korea", HUN: "Hungary",
   BRA: "Brazil", JAM: "Jamaica", NGA: "Nigeria", ZAF: "South Africa", LTU: "Lithuania", EST: "Estonia",
   BEL: "Belgium", CHN: "China", TWN: "Taiwan", HRV: "Croatia", SRB: "Serbia", BGR: "Bulgaria", ROU: "Romania",
-  ISR: "Israel", IRL: "Ireland", MEX: "Mexico", VEN: "Venezuela", KEN: "Kenya", GHA: "Ghana", HTI: "Haiti", THA: "Thailand"
+  ISR: "Israel", IRL: "Ireland", MEX: "Mexico", VEN: "Venezuela", KEN: "Kenya", GHA: "Ghana", HTI: "Haiti", THA: "Thailand",
+  BHS: "Bahamas", LBN: "Lebanon", PRY: "Paraguay"
 };
 const countryName = c => COUNTRY_NAMES[c] || c;
 const COUNTRY_ALPHA2 = {
@@ -11132,6 +11139,7 @@ $("view-hub").addEventListener("click", e => {
   else if (b.dataset.open === "teams") openTeams();
   else if (b.dataset.open === "projections") openProjections();
   else if (b.dataset.open === "playoffs") openPlayoffs();
+  else if (b.dataset.open === "league-best") openTeams("league-best");
   else openGame(b.dataset.open);
 });
 
@@ -11164,7 +11172,9 @@ function renderTeamPicker() {
     const conf = TEAMS[teams[0]][0] === "East" ? "Eastern Conference" : "Western Conference";
     return `<section class="divisionblock"><div class="divisionhead"><h3>${DIV_NAMES[d]}</h3><span>${conf}</span></div><div class="teamgrid">${teams.map(t => `<button type="button" class="teampick" data-team="${t}"><img src="${logo(t)}" alt=""><b>${esc(teamFullName(t))}</b><span class="teamchev" aria-hidden="true">›</span></button>`).join("")}</div></section>`;
   }).join("");
-  $("teamsBody").innerHTML = teamHero("Teams", "Pick the club you know best. Every challenge pulls from that team's NHL history, so active players, alumni, retired players and players now with other clubs can all appear.") + divisions;
+  $("teamsBody").innerHTML = teamHero("Teams", "Pick the club you know best. Every challenge pulls from that team's NHL history, so active players, alumni, retired players and players now with other clubs can all appear.")
+    + `<button type="button" class="teammode league-best-card" data-league-best><b>League Best Of</b><small>Play with NHL leaders across every franchise.</small></button>`
+    + divisions;
 }
 function renderTeamHub(t) {
   const h = historyForTeam(t), name = teamFullName(t), first = h.years.length ? Math.min(...h.years) : TEAM_START[t] || 1917;
@@ -11204,7 +11214,7 @@ function centerTeamMode(mode) {
   }));
 }
 function teamModeShell(t, mode, body) {
-  const names = {best:"Best Of",identity:"Who Am I?",higher:"Higher or Lower",journey:"Team Journey"};
+  const names = {best:t ? "Best Of" : "League Best Of",identity:"Who Am I?",higher:"Higher or Lower",journey:"Team Journey"};
   $("teamModePanel").innerHTML = `<section class="teammodepanel"><h3>${names[mode]}</h3>${body}</section>`;
   centerTeamMode(mode);
 }
@@ -11215,9 +11225,9 @@ function makeTeamSearch(inputId, listId, h, onChoose, usedIds = () => []) {
   function render(){
     const q=norm(input.value.trim()); if(!q)return close();
     const used=new Set(usedIds());
-    found=h.names.filter(p=>!used.has(p.id)&&norm(p.name).includes(q)).slice(0,30);
+    found=h.names.filter(p=>!used.has(p.id)&&(p.searchName ?? norm(p.name)).includes(q)).slice(0,30);
     ul.innerHTML="";
-    found.forEach((p,i)=>{const li=document.createElement("li");li.role="option";li.id=`${listId}-${i}`;li.setAttribute("aria-selected",i===idx);li.innerHTML=`<span></span><small>${esc(h.team)} · ${esc(p.pos)}</small>`;li.firstChild.textContent=p.name;li.onmousedown=e=>{e.preventDefault();choose(p);};ul.appendChild(li);});
+    found.forEach((p,i)=>{const li=document.createElement("li");li.role="option";li.id=`${listId}-${i}`;li.setAttribute("aria-selected",i===idx);li.innerHTML=`<span></span><small>${esc(p.careerSpan || `${h.team} · ${p.pos}`)}</small>`;li.firstChild.textContent=p.name;li.onmousedown=e=>{e.preventDefault();choose(p);};ul.appendChild(li);});
     ul.hidden=found.length===0; input.setAttribute("aria-expanded",!ul.hidden);
   }
   input.addEventListener("input",()=>{idx=0;render();});
@@ -11225,102 +11235,301 @@ function makeTeamSearch(inputId, listId, h, onChoose, usedIds = () => []) {
   input.addEventListener("blur",close); return {close};
 }
 function teamLookupName(h, value) { const q=String(value||"").trim().toLocaleLowerCase(); return h.names.find(p=>p.name.toLocaleLowerCase()===q) || null; }
-function aggregateTeamSkaters(rows) {
-  const m=new Map(); for(const r of rows){const x=m.get(r.id)||{id:r.id,name:r.name,pos:r.pos,y:r.y,gp:0,goals:0,assists:0,points:0,pim:0}; x.y=Math.max(x.y||0,r.y||0);x.gp+=r.gp;x.goals+=r.goals;x.assists+=r.assists;x.points+=r.points;x.pim+=r.pim;m.set(r.id,x);} return [...m.values()];
-}
-function aggregateTeamGoalies(rows) { const m=new Map(); for(const r of rows){const x=m.get(r.id)||{id:r.id,name:r.name,gp:0,wins:0};x.gp+=r.gp;x.wins+=r.wins;m.set(r.id,x);}return [...m.values()]; }
-function statLabel(k){return {points:"PTS",goals:"G",assists:"A",pim:"PIM",gp:"GP",wins:"W"}[k]||k;}
-function statWord(k){return {points:"points",goals:"goals",assists:"assists",pim:"PIM",gp:"games played",wins:"wins"}[k]||k;}
 function teamModeNoData(t, mode) { teamModeShell(t, mode, `<p class="hint bad">There isn't enough historical data for ${esc(teamFullName(t))} in this mode yet.</p>`); }
-function teamDecades(h){return [...new Set(h.years.map(y=>Math.floor(y/10)*10))].sort((a,b)=>b-a);}
-function teamBestCandidates(h, decade, stat){
-  return h.years.filter(y=>{
-    if(decade!=="all" && Math.floor(y/10)*10!==Number(decade)) return false;
-    return (h.bySeason.get(y)||[]).filter(x=>Number(x[stat]||0)>0).length>=5;
-  });
-}
 function teamSearchMarkup(inputId,listId,placeholder){return `<div class="search narrow"><input id="${inputId}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${listId}" aria-label="Player name" placeholder="${esc(placeholder)}"><ul class="list" id="${listId}" role="listbox" hidden></ul></div>`;}
 
-function startTeamBest(t, initial = false) {
-  const h=historyForTeam(t); h.team=t; if(!h.skaters.length)return teamModeNoData(t,"best");
-  const stats=["points","goals","assists","pim","gp"], decades=teamDecades(h);
-  const decadeKey=`sweater-team-best-decade-${t}`, statKey=`sweater-team-best-stat-${t}`, roundsKey=`sweater-team-best-rounds-${t}`;
-  let decade=initial ? "alltime" : String(store.get(decadeKey) ?? "alltime"), stat=String(store.get(statKey)||"points"), total=Number(store.get(roundsKey))||5;
-  if(!stats.includes(stat))stat="points"; if(![5,10,15,20].includes(total))total=5; if(!["all","alltime"].includes(decade)&&!decades.includes(Number(decade)))decade="all";
-  let roundIndex=0, marks=[], usedYears=new Set(), analyticsMoves=0;
-  const analyticsRound=globalThis.SweaterAnalytics?.context("team_best","unlimited",`${t}:${decade}:${stat}`,true);
-  const allTime = decade === "alltime";
-  const controls=`<div class="optrow"><label class="pickstat">Decade <select id="teamBestDecade"><option value="alltime"${allTime?' selected':''}>ALL TIME</option><option value="all"${decade==='all'?' selected':''}>Any decade</option>${decades.map(d=>`<option value="${d}"${String(d)===decade?' selected':''}>${d}s</option>`).join("")}</select></label><label class="pickstat">Category <select id="teamBestStat">${[["points","Points"],["goals","Goals"],["assists","Assists"],["pim","PIM"],["gp","Games played"]].map(([v,l])=>`<option value="${v}"${v===stat?' selected':''}>${l}</option>`).join("")}</select></label><label class="pickstat">Questions <select id="teamBestRounds"${allTime?' disabled':''}>${allTime?'<option value="1">1</option>':[5,10,15,20].map(n=>`<option value="${n}"${n===total?' selected':''}>${n}</option>`).join("")}</select></label></div><div class="shdots" id="teamBestDots"></div><div id="teamBestRound"></div>`;
-  teamModeShell(t,"best",controls);
-  const restart=()=>{const nextDecade=$("teamBestDecade").value;store.set(decadeKey,nextDecade);store.set(statKey,$("teamBestStat").value);if(nextDecade!=="alltime")store.set(roundsKey,Number($("teamBestRounds").value));startTeamBest(t);};
-  ["teamBestDecade","teamBestStat","teamBestRounds"].forEach(id=>$(id).addEventListener("change",restart));
-  function finishRun(){
-    const runTotal = decade === "alltime" ? 1 : total;
-    globalThis.SweaterAnalytics?.completeRound(null,{token:analyticsRound,attempts:analyticsMoves,score:marks.filter(x=>x==="ok").length});
-    paintQuestionProgress("teamBestDots", runTotal, -1, marks.map(m=>({status:m==="ok"?"ok":"bad",mark:m==="ok"?"check":"x"})));
-    $("teamBestRound").innerHTML=`<div class="team-best-season"><span>Run complete</span><strong>${marks.filter(x=>x==='ok').length}/${runTotal}</strong><small>Top-five boards cleared</small></div><div class="team-best-actions"><button type="button" class="btn" id="teamBestAgain">Play again</button></div>`;
-    $("teamBestAgain").onclick=()=>startTeamBest(t);
-  }
-  function renderRound(){
-    stat=$("teamBestStat").value; decade=$("teamBestDecade").value;
-    const runTotal = decade === "alltime" ? 1 : total;
-    if(roundIndex>=runTotal){finishRun();return;}
-    let period, pool, leaders;
-    if(decade === "alltime") {
-      period = "ALL TIME";
-      pool = aggregateTeamSkaters(h.skaters);
-      leaders = pool.filter(x=>Number(x[stat]||0)>0).sort((a,b)=>Number(b[stat]||0)-Number(a[stat]||0)).slice(0,5);
-      if(leaders.length<5){$("teamBestRound").innerHTML=`<p class="hint bad">There aren't enough historical ${esc(statWord(stat))} records for an all-time board.</p>`;return;}
-    } else {
-      let candidates=teamBestCandidates(h,decade,stat).filter(y=>!usedYears.has(y));
-      if(!candidates.length){usedYears.clear();candidates=teamBestCandidates(h,decade,stat);}
-      if(!candidates.length){$("teamBestRound").innerHTML=`<p class="hint bad">There aren't enough five-player ${esc(statWord(stat))} boards in that decade. Try another decade or category.</p>`;return;}
-      const y=pick(candidates); usedYears.add(y); period=seasonText(y); pool=h.bySeason.get(y)||[];
-      leaders=pool.filter(x=>Number(x[stat]||0)>0).sort((a,b)=>Number(b[stat]||0)-Number(a[stat]||0)).slice(0,5);
+const BEST_STATS = [
+  ["gp", "Games played", "GP"], ["goals", "Goals", "G"], ["assists", "Assists", "A"],
+  ["points", "Points", "PTS"], ["pim", "Penalty minutes", "PIM"], ["shots", "Shots", "SOG"],
+  ["hits", "Hits", "HIT"], ["blocks", "Blocked shots", "BLK"], ["wins", "Goalie wins", "W"],
+  ["shutouts", "Shutouts", "SO"],
+];
+const TEAM_BEST_STAT_KEYS = ["points", "goals", "assists", "pim", "gp"];
+const LEAGUE_BEST_STAT_KEYS = [...TEAM_BEST_STAT_KEYS, ...BEST_STATS.slice(5).map(([key]) => key)];
+
+function aggregateBestRows(rows, keys) {
+  const totals = new Map();
+  for (const row of rows) {
+    if (!totals.has(row.id)) {
+      totals.set(row.id, {...row});
+      continue;
     }
-    const rankedPool=pool.slice().sort((a,b)=>Number(b[stat]||0)-Number(a[stat]||0)||String(a.name).localeCompare(String(b.name)));
-    const rankById=new Map(rankedPool.map((p,i)=>[p.id,i+1])), rowById=new Map(rankedPool.map(p=>[p.id,p]));
-    const answerIds=new Set(leaders.map(x=>x.id)),found=new Set(),guessed=new Set(),wrong=[];let misses=0,over=false,lastFound=0,popTimer=0;
-    paintQuestionProgress("teamBestDots", runTotal, roundIndex, marks.map(m=>({status:m==="ok"?"ok":"bad",mark:m==="ok"?"check":"x"})));
-    const allTimeRound = decade === "alltime";
-    $("teamBestRound").innerHTML=`<div class="team-best-season"><span>Question ${roundIndex+1} of ${runTotal}</span><strong>${period}</strong><small>${esc(teamFullName(t))} · ${esc(statWord(stat))}</small></div><p class="team-prompt">Name the top 5 ${allTimeRound?'all-time ':''}${esc(statWord(stat))} leaders</p><p class="team-subprompt">Regular season · answers stay hidden until you find them.</p><ol class="teamleaderlist" id="teamBestList"></ol>${teamSearchMarkup("teamBestInput","teamBestOpts","Type a player name")}<div class="team-rank-pop-wrap" id="teamBestRankPop" aria-live="polite"></div><div class="team-wrong-section" id="teamBestWrongWrap" hidden><p class="team-wrong-title">Guessed outside the Top 5</p><ol class="teamwronglist" id="teamBestWrong"></ol></div><div class="team-best-actions"><button type="button" class="btn ghost" id="teamBestGive">Give up</button><button type="button" class="btn ghost" id="teamBestSkip">${allTimeRound?'Restart':'New question'}</button></div><p class="team-mode-msg" id="teamBestMsg"></p>`;
-    const headshotFor=p=>teamHistHeadshot(t,p.id,p.y||((h.byPlayer.get(p.id)||{}).rows||[]).slice(-1)[0]?.y||h.years[0]);
-    const avatar=(p,rank,cls="")=>`<span class="best-rankface ${cls}"><span>${rank}</span><img src="${headshotFor(p)}" alt="" onerror="this.onerror=null;this.src='${logo(t)}';this.classList.add('fallback')"><em>#${rank}</em></span>`;
-    const drawWrong=()=>{
-      const wrap=$("teamBestWrongWrap"), list=$("teamBestWrong"); if(!wrap||!list)return;
-      wrap.hidden=!wrong.length;
-      list.innerHTML=wrong.slice().sort((a,b)=>(a.rank??9999)-(b.rank??9999)||a.p.name.localeCompare(b.p.name)).map(x=>`<li><span class="wrank">${x.rank?`#${x.rank}`:"NR"}</span><img src="${headshotFor(x.row||x.p)}" alt="" onerror="this.onerror=null;this.src='${logo(t)}'"><b>${esc(x.p.name)}</b><strong>${x.rank&&x.row?x.row[stat]:"—"}</strong></li>`).join("");
-    };
-    const flashRank=(p,rank,row)=>{
-      const box=$("teamBestRankPop"); if(!box)return;
-      clearTimeout(popTimer);
-      box.innerHTML=`<div class="team-rank-pop"><img src="${headshotFor(row||p)}" alt="" onerror="this.onerror=null;this.src='${logo(t)}'"><div><span>${rank?"Not Top 5":"Not ranked on this board"}</span><b>${esc(p.name)}</b></div><strong>${rank?`#${rank}`:"—"}</strong></div>`;
-      popTimer=setTimeout(()=>{ if(box)box.innerHTML=""; drawWrong(); },1550);
-    };
-    const draw=(reveal=false)=>{
-      $("teamBestList").innerHTML=leaders.map((p,i)=>{const hit=found.has(p.id),show=hit||reveal,just=hit&&p.id===lastFound;return `<li class="${hit?"found":reveal?"revealed":""}${just?" just-found":""}">${show?avatar(p,i+1):`<span class="best-rankface"><span>${i+1}</span></span>`}<span><b>${show?esc(p.name):"???"}</b><small>${period} · ${statLabel(stat)}</small></span><strong>${show?p[stat]:"—"}</strong></li>`}).join("");
-      lastFound=0;
-    };
-    draw();
-    const advance=(cleared)=>{if(!over){globalThis.SweaterAnalytics?.step?.(++analyticsMoves,undefined,analyticsRound);over=true;draw(true);marks.push(cleared?'ok':'bad');}roundIndex++;renderRound();};
-    makeTeamSearch("teamBestInput","teamBestOpts",h,p=>{
-      if(over)return;
-      const msg=$("teamBestMsg"); msg.className="team-mode-msg";
-      if(guessed.has(p.id)){msg.textContent="You already guessed him.";return;}
-      guessed.add(p.id);
-      globalThis.SweaterAnalytics?.step?.(++analyticsMoves,answerIds.has(p.id),analyticsRound);
-      if(answerIds.has(p.id)){
-        found.add(p.id); lastFound=p.id; msg.classList.add("good"); msg.textContent=`Correct — ${found.size}/5.`; draw();
-        if(found.size===5){over=true;marks.push("ok");paintQuestionProgress("teamBestDots",runTotal,roundIndex+1<runTotal?roundIndex+1:-1,marks.map(m=>({status:m==="ok"?"ok":"bad",mark:m==="ok"?"check":"x"})));msg.textContent="5/5. Perfect.";setTimeout(()=>{roundIndex++;renderRound();},900);}
-      } else {
-        misses++;
-        const rank=rankById.get(p.id)||null, row=rowById.get(p.id)||null;
-        wrong.push({p,rank,row}); flashRank(p,rank,row);
-        msg.textContent="";
+    const player = totals.get(row.id);
+    for (const key of keys) player[key] += row[key];
+    if (row.y > player.y) {
+      player.y = row.y;
+      player.team = row.team;
+    }
+  }
+  return [...totals.values()];
+}
+
+function leagueBestHistory({players, seasons}) {
+  const names = new Map();
+  const bySeason = new Map();
+  for (const [year, rows] of Object.entries(seasons)) {
+    const y = Number(year);
+    bySeason.set(y, rows.map(([id, team, ...values]) => {
+      if (!names.has(id)) {
+        const [name, pos] = players[id];
+        names.set(id, {id, name, pos, searchName: norm(name), first: y, last: y});
       }
-    },()=>[...guessed]);
-    $("teamBestGive").onclick=()=>{if(over)return;globalThis.SweaterAnalytics?.step?.(++analyticsMoves,undefined,analyticsRound);over=true;draw(true);marks.push('bad');paintQuestionProgress("teamBestDots",runTotal,roundIndex+1<runTotal?roundIndex+1:-1,marks.map(m=>({status:m==="ok"?"ok":"bad",mark:m==="ok"?"check":"x"})));$("teamBestMsg").className="team-mode-msg";$("teamBestMsg").textContent="Answers revealed.";$("teamBestGive").hidden=true;$("teamBestSkip").textContent="Next question";$("teamBestSkip").onclick=()=>{roundIndex++;renderRound();};};
-    $("teamBestSkip").onclick=()=>advance(false); $("teamBestInput").focus();
+      const player = names.get(id);
+      player.last = y;
+      const row = {id, name: player.name, pos: player.pos, team, y};
+      BEST_STATS.forEach(([key], i) => { row[key] = values[i]; });
+      return row;
+    }));
+  }
+  for (const p of names.values()) p.careerSpan = p.first === p.last ? seasonText(p.first) : `${p.first}–${p.last + 1}`;
+  return {
+    bySeason, years: [...bySeason.keys()].reverse(),
+    names: [...names.values()].sort((a, b) => a.name.localeCompare(b.name) || a.first - b.first),
+    career: aggregateBestRows([...bySeason.values()].flat(), LEAGUE_BEST_STAT_KEYS),
+  };
+}
+
+let leagueBestHistoryPromise;
+function loadLeagueBest() {
+  if (leagueBestHistoryPromise) return leagueBestHistoryPromise;
+  leagueBestHistoryPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = `league-best-data.js?v=${SITE_RELEASE}`;
+    script.onload = () => {
+      const snapshot = globalThis.SweaterLeagueBestData;
+      delete globalThis.SweaterLeagueBestData;
+      script.remove();
+      if (snapshot) resolve(snapshot);
+      else reject(new Error("League stats are missing"));
+    };
+    script.onerror = () => {
+      script.remove();
+      reject(new Error("League stats failed to load"));
+    };
+    document.head.append(script);
+  }).then(leagueBestHistory).catch(error => {
+    leagueBestHistoryPromise = undefined;
+    throw error;
+  });
+  return leagueBestHistoryPromise;
+}
+
+async function showLeagueBest() {
+  $("teamsBody").innerHTML = '<div id="teamModePanel"><p class="hint" role="status">Loading NHL leaderboards…</p></div>';
+  const panel = $("teamModePanel");
+  try {
+    const h = await loadLeagueBest();
+    if (panel.isConnected && !$("view-teams").hidden) startBestOf("", h);
+  } catch {
+    if (!panel.isConnected || $("view-teams").hidden) return;
+    teamModeShell("", "best", '<p class="hint bad" role="status">The NHL leaderboards could not load.</p><button id="leagueBestRetry" class="btn" type="button">Try again</button>');
+    $("leagueBestRetry").onclick = showLeagueBest;
+  }
+}
+
+function bestPlayerDetails(p) {
+  const nation = BEST_NATIONALITIES[p.id];
+  return [nation && countryName(nation).replace(/^the /, ""), POS_LABELS[p.pos]].filter(Boolean).join(" · ");
+}
+
+function bestGuessSlot(leaders, found, row, stat) {
+  if (!row) return -1;
+  const index = leaders.findIndex(p => p.id === row.id);
+  if (index >= 0) return index;
+  // Players tied at the cutoff can fill any open slot with the same total.
+  if (row[stat] !== leaders.at(-1)[stat]) return -1;
+  return leaders.findLastIndex(p => p[stat] === row[stat] && !found.has(p.id));
+}
+
+function startTeamBest(t, initial = false) {
+  const h = historyForTeam(t);
+  if (!h.skaters.length) return teamModeNoData(t, "best");
+  startBestOf(t, {
+    ...h, team: t, career: h.bestCareer ??= aggregateBestRows(h.skaters, TEAM_BEST_STAT_KEYS),
+  }, initial);
+}
+
+function startBestOf(t, h, initial = false) {
+  teamMiniCleanup();
+  const league = !t;
+  const scope = league ? "NHL" : teamFullName(t);
+  const keys = league ? LEAGUE_BEST_STAT_KEYS : TEAM_BEST_STAT_KEYS;
+  const storageKey = league ? "sweater-league-best" : "sweater-team-best";
+  const preference = name => league ? `${storageKey}-${name}` : `${storageKey}-${name}-${t}`;
+  const savedStat = store.get(preference("stat"));
+  const stat = keys.includes(savedStat) ? savedStat : "points";
+  const [, label, unit] = BEST_STATS.find(([key]) => key === stat);
+  const category = stat === "pim" && !league ? "PIM" : label.toLowerCase();
+  const eligibleYears = h.years.filter(y => h.bySeason.get(y).filter(p => p[stat] > 0).length >= 5);
+  const decades = [...new Set((league ? eligibleYears : h.years).map(y => Math.floor(y / 10) * 10))];
+  const savedDecade = initial ? "alltime" : String(store.get(preference("decade")) ?? "alltime");
+  const decade = ["all", "alltime"].includes(savedDecade) || decades.includes(Number(savedDecade)) ? savedDecade : "all";
+  const allTime = decade === "alltime";
+  const savedRounds = Number(store.get(preference("rounds")));
+  const rounds = [5, 10, 15, 20];
+  const total = allTime ? 1 : rounds.includes(savedRounds) ? savedRounds : 5;
+  const candidates = decade === "all" ? eligibleYears : eligibleYears.filter(y => Math.floor(y / 10) * 10 === Number(decade));
+  let roundIndex = 0, analyticsMoves = 0, popTimer, advanceTimer, active = true;
+  const marks = [], usedYears = new Set();
+  teamMiniCleanup = () => {
+    active = false;
+    clearTimeout(popTimer);
+    clearTimeout(advanceTimer);
+  };
+  const token = globalThis.SweaterAnalytics?.context(league ? "teams" : "team_best", "unlimited", `${t || "NHL"}:${decade}:${stat}`, true);
+  const option = (value, text, selected) => `<option value="${value}"${value === selected ? " selected" : ""}>${text}</option>`;
+  const controls = `<div class="optrow">
+    <label class="pickstat">Decade <select id="teamBestDecade">${option("alltime", "ALL TIME", decade)}${option("all", "Any decade", decade)}${decades.map(d => option(String(d), `${d}s`, decade)).join("")}</select></label>
+    <label class="pickstat">Category <select id="teamBestStat">${keys.map(key => option(key, !league && key === "pim" ? "PIM" : BEST_STATS.find(([id]) => id === key)[1], stat)).join("")}</select></label>
+    <label class="pickstat">Questions <select id="teamBestRounds"${allTime ? " disabled" : ""}>${(allTime ? [1] : rounds).map(n => option(n, n, total)).join("")}</select></label>
+    </div><div class="shdots" id="teamBestDots"></div><div id="teamBestRound"></div>`;
+  teamModeShell(t, "best", controls);
+  const restart = () => {
+    const nextDecade = $("teamBestDecade").value, nextRounds = $("teamBestRounds");
+    store.set(preference("decade"), nextDecade);
+    store.set(preference("stat"), $("teamBestStat").value);
+    if (!nextRounds.disabled) store.set(preference("rounds"), Number(nextRounds.value));
+    startBestOf(t, h);
+  };
+  ["teamBestDecade", "teamBestStat", "teamBestRounds"].forEach(id => $(id).addEventListener("change", restart));
+  const progress = index => paintQuestionProgress("teamBestDots", total, index, marks.map(status => ({status, mark: status === "ok" ? "check" : "x"})));
+  const step = correct => globalThis.SweaterAnalytics?.step?.(++analyticsMoves, correct, token);
+
+  function finishRun() {
+    const score = marks.filter(mark => mark === "ok").length;
+    globalThis.SweaterAnalytics?.completeRound(null, {token, attempts: analyticsMoves, score});
+    progress(-1);
+    $("teamBestRound").innerHTML = `<div class="team-best-season"><span>Run complete</span><strong>${score}/${total}</strong><small>Top-five boards cleared</small></div><div class="team-best-actions"><button type="button" class="btn" id="teamBestAgain">Play again</button></div>`;
+    $("teamBestAgain").onclick = () => startBestOf(t, h);
+  }
+
+  function renderRound() {
+    clearTimeout(popTimer);
+    clearTimeout(advanceTimer);
+    if (roundIndex >= total) return finishRun();
+    let year, pool = h.career;
+    if (!allTime) {
+      if (!candidates.length) {
+        $("teamBestRound").innerHTML = `<p class="hint bad">There aren't enough five-player ${esc(category)} boards in that decade. Try another decade or category.</p>`;
+        return;
+      }
+      if (usedYears.size === candidates.length) usedYears.clear();
+      year = pick(candidates.filter(y => !usedYears.has(y)));
+      usedYears.add(year);
+      pool = h.bySeason.get(year);
+    }
+    const ranked = pool.filter(p => p[stat] > 0).sort((a, b) => b[stat] - a[stat] || a.name.localeCompare(b.name) || a.id - b.id);
+    const leaders = ranked.slice(0, 5);
+    if (leaders.length < 5) {
+      $("teamBestRound").innerHTML = `<p class="hint bad">There aren't enough historical ${esc(category)} records for an all-time board.</p>`;
+      return;
+    }
+    const rowsById = new Map(pool.map(p => [p.id, p]));
+    const ranksById = new Map();
+    let rank = 0;
+    ranked.forEach((p, i) => {
+      if (i === 0 || p[stat] !== ranked[i - 1][stat]) rank = i + 1;
+      ranksById.set(p.id, rank);
+    });
+    const found = new Set(), guessed = new Set(), wrong = [];
+    const period = allTime ? "ALL TIME" : seasonText(year);
+    const coverage = league && allTime
+      ? `${["hits", "blocks", "shots"].includes(stat) ? `${seasonText(eligibleYears.at(-1))} to ` : "Through "}${seasonText(h.years[0])}`
+      : "";
+    const subtitle = coverage ? `Regular season · ${coverage}` : "Regular season";
+    let over = false;
+    progress(roundIndex);
+    $("teamBestRound").innerHTML = `<div class="team-best-season"><span>Question ${roundIndex + 1} of ${total}</span><strong>${period}</strong><small>${esc(scope)} · ${esc(category)}</small></div>
+      <p class="team-prompt">Name the top 5 ${allTime ? "all-time " : ""}leaders in ${esc(category)}</p><p class="team-subprompt">${subtitle}</p>
+      <ol class="teamleaderlist" id="teamBestList" aria-label="Top five leaders"></ol>${teamSearchMarkup("teamBestInput", "teamBestOpts", "Type a player name")}
+      <div class="team-rank-pop-wrap" id="teamBestRankPop" aria-live="polite"></div>
+      <div class="team-wrong-section" id="teamBestWrongWrap" hidden><p class="team-wrong-title">Guessed outside the Top 5</p><ol class="teamwronglist" id="teamBestWrong"></ol></div>
+      <div class="team-best-actions"><button type="button" class="btn ghost" id="teamBestGive">Give up</button><button type="button" class="btn ghost" id="teamBestSkip">${allTime ? "Restart" : "New question"}</button></div><p class="team-mode-msg" id="teamBestMsg" role="status"></p>`;
+    const headshot = p => {
+      const team = t || p.team;
+      const fallback = Object.hasOwn(TEAMS, team) || Object.hasOwn(HISTORIC_LOGOS, team) ? logo(team) : FALLBACK;
+      const src = team ? teamHistHeadshot(team, p.id, p.y || h.byPlayer?.get(p.id)?.rows.at(-1)?.y || h.years[0]) : FALLBACK;
+      return `<img src="${esc(src)}" alt="" onerror="this.onerror=null;this.src='${esc(fallback)}'">`;
+    };
+    function draw(reveal = false, lastFound = null) {
+      $("teamBestList").innerHTML = leaders.map((p, i) => {
+        const hit = found.has(p.id), show = hit || reveal;
+        const details = hit ? bestPlayerDetails(p) : "";
+        return `<li class="${hit ? "found" : reveal ? "revealed" : ""}${p.id === lastFound ? " just-found" : ""}">
+          <span class="best-rankface"><span>${i + 1}</span>${show ? `${headshot(p)}<em>#${i + 1}</em>` : ""}</span>
+          <div><div class="best-player"><b>${show ? esc(p.name) : "???"}</b>${details ? `<span class="best-player-meta">${esc(details)}</span>` : ""}</div><small>${period} · ${unit}</small></div>
+          <strong>${show ? p[stat].toLocaleString() : "—"}</strong></li>`;
+      }).join("");
+    }
+    function flashRank(p, rank, row) {
+      const box = $("teamBestRankPop");
+      clearTimeout(popTimer);
+      box.innerHTML = `<div class="team-rank-pop">${headshot(row || p)}<div><span>${rank ? "Not Top 5" : "Not ranked on this board"}</span><b>${esc(p.name)}</b></div><strong>${rank ? `#${rank}` : "—"}</strong></div>`;
+      popTimer = setTimeout(() => {
+        box.innerHTML = "";
+        $("teamBestWrongWrap").hidden = false;
+        $("teamBestWrong").innerHTML = wrong.slice().sort((a,b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.p.name.localeCompare(b.p.name))
+          .map(x => `<li><span class="wrank">${x.rank ? `#${x.rank}` : "NR"}</span>${headshot(x.row || x.p)}<b>${esc(x.p.name)}</b><strong>${x.rank ? x.row[stat].toLocaleString() : "—"}</strong></li>`).join("");
+      }, 1550);
+    }
+    function settle(cleared) {
+      over = true;
+      marks.push(cleared ? "ok" : "bad");
+      progress(roundIndex + 1 < total ? roundIndex + 1 : -1);
+    }
+    function next() {
+      if (!active) return;
+      roundIndex++;
+      renderRound();
+    }
+    draw();
+    makeTeamSearch("teamBestInput", "teamBestOpts", h, p => {
+      if (!active || over || guessed.has(p.id)) return;
+      guessed.add(p.id);
+      const row = rowsById.get(p.id), slot = bestGuessSlot(leaders, found, row, stat);
+      const correct = slot >= 0;
+      const msg = $("teamBestMsg");
+      msg.classList.toggle("good", correct);
+      if (!correct && row?.[stat] === leaders.at(-1)[stat]) {
+        msg.textContent = "The spots for this tie are already filled.";
+        return;
+      }
+      step(correct);
+      if (correct) {
+        leaders[slot] = row;
+        found.add(p.id);
+        draw(false, p.id);
+        msg.textContent = `Correct — ${found.size}/5.`;
+        if (found.size === 5) {
+          settle(true);
+          msg.textContent = "5/5. Perfect.";
+          advanceTimer = setTimeout(next, 900);
+        }
+      } else {
+        const rank = ranksById.get(p.id);
+        wrong.push({p, rank, row});
+        flashRank(p, rank, row);
+        msg.textContent = "";
+      }
+    }, () => guessed);
+    $("teamBestGive").onclick = () => {
+      if (over) return;
+      step();
+      settle(false);
+      draw(true);
+      $("teamBestMsg").classList.remove("good");
+      $("teamBestMsg").textContent = "Answers revealed.";
+      $("teamBestGive").hidden = true;
+      $("teamBestSkip").textContent = allTime || roundIndex === total - 1 ? "See results" : "Next question";
+    };
+    $("teamBestSkip").onclick = () => {
+      if (!over) {
+        step();
+        settle(false);
+      }
+      next();
+    };
+    $("teamBestInput").focus({preventScroll: true});
   }
   renderRound();
 }
@@ -11403,21 +11612,27 @@ function openTeams(team = "", push = true) {
   if (typeof closePlayoffs === "function") closePlayoffs();
   if (typeof closeProjections === "function") closeProjections();
   teamMiniCleanup();
+  const league = team === "league-best";
   globalThis.SweaterAnalytics?.view("teams", "unlimited");
-  if (team) globalThis.SweaterAnalytics?.team?.(team);
+  if (team && !league) globalThis.SweaterAnalytics?.team?.(team);
   if (push) rememberHubScroll();
   leaveGame(game); closeParty(); onHub = false;
   document.body.classList.remove("hubmode");
   $("view-hub").hidden = true;
   new Set(GAME_IDS.map(id => G[id].view)).forEach(v => { $(v).hidden = true; });
   $("view-party").hidden = true; $("view-teams").hidden = false; $("gameBar").hidden = false; $("archBar").hidden = true;
-  $("gIcon").innerHTML = uiIcon("trophy"); $("gTitle").textContent = "Teams"; $("modeLabel").textContent = team ? teamFullName(team) : "Franchise challenges";
-  if (push) history.pushState(null, "", team ? `#team-${team}` : "#teams");
-  team ? renderTeamHub(team) : renderTeamPicker();
-  document.title = `${team ? teamFullName(team) + " · " : "Teams · "}Sweater`;
+  $("gIcon").innerHTML = uiIcon("trophy");
+  $("gTitle").textContent = league ? "League Best Of" : "Teams";
+  $("modeLabel").textContent = league ? "NHL regular-season leaders" : team ? teamFullName(team) : "Franchise challenges";
+  if (push) history.pushState(null, "", league ? "#league-best" : team ? `#team-${team}` : "#teams");
+  if (league) showLeagueBest();
+  else if (team) renderTeamHub(team);
+  else renderTeamPicker();
+  document.title = `${league ? "League Best Of" : team ? teamFullName(team) : "Teams"} · Sweater`;
   window.scrollTo({ top: 0 });
 }
 $("view-teams").addEventListener("click", e => {
+  if (e.target.closest("[data-league-best]")) { openTeams("league-best"); return; }
   const teamPick = e.target.closest("[data-team]"); if (teamPick) { openTeams(teamPick.dataset.team, true); return; }
   const mode = e.target.closest("[data-team-mode]"); if (mode) { const hash=decodeURIComponent(location.hash.slice(1)), t=hash.startsWith("team-")?hash.slice(5):""; if (TEAMS[t]) openTeamMode(t, mode.dataset.teamMode); }
 });
@@ -11487,6 +11702,7 @@ function route() {
   }
   if (id === "projections" || id.startsWith("projections?")) { openProjections(false); return; }
   if (id === "playoffs" || id.startsWith("playoffs?")) { openPlayoffs(false); return; }
+  if (id === "league-best") { openTeams("league-best", false); return; }
   if (id === "teams" || id.startsWith("team-")) {
     const team = id.startsWith("team-") ? id.slice(5).toUpperCase() : "";
     openTeams(Object.hasOwn(TEAMS, team) ? team : "", false); return;
@@ -14552,8 +14768,10 @@ def main():
     esc = lambda obj: json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
     trophy_images = load_trophy_images()
     face_swap_puzzles = load_face_swap_puzzles()
+    league_best_snapshot = (HERE / "static/team-games/league-best.json").read_text(encoding="utf-8")
+    league_best_bios = json.loads(league_best_snapshot)["players"]
     fills = {
-        "/*__SITE_RELEASE__*/": hashlib.sha256(Path(__file__).read_bytes() + b"\0" + b"\0".join(path.read_bytes() for path in sorted((HERE / 'static/playoffs').glob('*')) if path.is_file()) + b"\0" + GRID_CURRENT_CACHE.read_bytes() + b"\0" + b"\0".join((HERE / name).read_bytes() for name in
+        "/*__SITE_RELEASE__*/": hashlib.sha256(Path(__file__).read_bytes() + b"\0" + league_best_snapshot.encode() + b"\0" + b"\0".join(path.read_bytes() for path in sorted((HERE / 'static/playoffs').glob('*')) if path.is_file()) + b"\0" + GRID_CURRENT_CACHE.read_bytes() + b"\0" + b"\0".join((HERE / name).read_bytes() for name in
             ["static/projections/model.mjs", "static/projections/feed-model.mjs", "static/projections/feed.js", "static/projections/share-model.mjs", "static/projections/share.js", "static/projections/app.js", "static/projections/styles.css", "static/projections/view.html", "projections_cache.json", "deep_cut_scoring_cache.json", "static/deep-cut/model.mjs", "static/deep-cut/scenery.mjs", "static/deep-cut/game.js", "static/deep-cut/styles.css", "static/deep-cut/view.html", "static/deep-cut/data.json", "static/deep-cut/pixel.ttf", "analytics/client.js", "static/shootout/animation.js", "static/who-scored/clips.json", "static/who-scored/sources.json", "static/who-scored/games.json", "static/trophies/images.json", "static/team-games/games.js", "static/team-games/styles.css", "static/community-games/model.mjs", "static/community-games/games.js", "static/community-games/styles.css", "static/community-games/data.json", "static/community-games/logos.json", "static/community-games/flags.json", "static/face-swap/model.mjs", "static/face-swap/game.js", "static/face-swap/styles.css", "static/face-swap/view.html", "static/face-swap/puzzles.json", "grid_popularity.json"])).hexdigest()[:12],
         "/*__PROJECTIONS_CSS__*/": (HERE / "static/projections/styles.css").read_text(),
         "<!--__PROJECTIONS_VIEW__-->": (HERE / "static/projections/view.html").read_text(),
@@ -14597,6 +14815,7 @@ def main():
         "/*__ROSTER_LINEUPS__*/{}": esc(roster_lineups),
         "/*__EDGE_DATA__*/[]": esc(edge_data),
         "/*__TEAM_HISTORY__*/{}": esc(team_history),
+        "/*__BEST_NATIONALITIES__*/{}": esc({pid: bio[2] for pid, bio in league_best_bios.items() if bio[2]}),
         "/*__DAILY_ALL__*/{}": esc({g: w for g, (_, w) in games.items() if g != "hl"}),
         "/*__START_ALL__*/{}": esc({g: st for g, (st, _) in games.items()}),
         "/*__DAILY_HL__*/{}": esc(games["hl"][1]),
@@ -14614,6 +14833,8 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     shutil.copy2(HERE / "static" / "privacy.html", out.parent / "privacy.html")
+    (out.parent / "league-best-data.js").write_text(
+        f"globalThis.SweaterLeagueBestData = {league_best_snapshot.strip()};\n", encoding="utf-8")
     copy_face_swap_media(out.parent, face_swap_puzzles)
     copy_goal_media(out.parent, goal_clips)
     copy_trophy_images(out.parent, trophy_images)
