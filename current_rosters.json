@@ -419,11 +419,6 @@
   "team": "FLA",
   "number": 13
  },
- "8481655": {
-  "name": "Cole Schwindt",
-  "team": "FLA",
-  "number": 79
- },
  "8480801": {
   "name": "Brady Tkachuk",
   "team": "FLA",
@@ -714,6 +709,11 @@
   "team": "OTT",
   "number": 10
  },
+ "8484759": {
+  "name": "Carter Yakemchuk",
+  "team": "OTT",
+  "number": 26
+ },
  "8482245": {
   "name": "Artem Zub",
   "team": "OTT",
@@ -728,11 +728,6 @@
   "name": "Linus Ullmark",
   "team": "OTT",
   "number": 35
- },
- "8484310": {
-  "name": "Tristan Allard",
-  "team": "TBL",
-  "number": 13
  },
  "8478519": {
   "name": "Anthony Cirelli",
@@ -884,6 +879,11 @@
   "team": "TOR",
   "number": 24
  },
+ "8485467": {
+  "name": "Luke Haymes",
+  "team": "TOR",
+  "number": 37
+ },
  "8478057": {
   "name": "Dakota Joshua",
   "team": "TOR",
@@ -943,6 +943,11 @@
   "name": "Nick Blankenburg",
   "team": "TOR",
   "number": 3
+ },
+ "8484464": {
+  "name": "Noah Chadwick",
+  "team": "TOR",
+  "number": 58
  },
  "8475171": {
   "name": "Oliver Ekman-Larsson",
@@ -1424,11 +1429,6 @@
   "team": "NYI",
   "number": 21
  },
- "8484221": {
-  "name": "Calum Ritchie",
-  "team": "NYI",
-  "number": 64
- },
  "8475170": {
   "name": "Brayden Schenn",
   "team": "NYI",
@@ -1494,6 +1494,11 @@
   "team": "NYR",
   "number": 28
  },
+ "8477320": {
+  "name": "Anton Blidh",
+  "team": "NYR",
+  "number": 25
+ },
  "8482877": {
   "name": "Jaroslav Chmelar",
   "team": "NYR",
@@ -1508,6 +1513,11 @@
   "name": "Pavel Dorofeyev",
   "team": "NYR",
   "number": 16
+ },
+ "8475413": {
+  "name": "Justin Dowling",
+  "team": "NYR",
+  "number": 37
  },
  "8478446": {
   "name": "Glenn Gawdin",
@@ -1564,6 +1574,11 @@
   "team": "NYR",
   "number": 91
  },
+ "8484236": {
+  "name": "Carey Terrance",
+  "team": "NYR",
+  "number": 62
+ },
  "8480009": {
   "name": "Eeli Tolvanen",
   "team": "NYR",
@@ -1573,16 +1588,6 @@
   "name": "Joseph Veleno",
   "team": "NYR",
   "number": 90
- },
- "8476459": {
-  "name": "Mika Zibanejad",
-  "team": "NYR",
-  "number": 93
- },
- "8481743": {
-  "name": "Marc Del Gaizo",
-  "team": "NYR",
-  "number": 27
  },
  "8480434": {
   "name": "Sean Durzi",
@@ -2448,6 +2453,11 @@
   "name": "Nick Foligno",
   "team": "MIN",
   "number": 71
+ },
+ "8479580": {
+  "name": "Dylan Gambrell",
+  "team": "MIN",
+  "number": 23
  },
  "8477451": {
   "name": "Ryan Hartman",
@@ -3583,11 +3593,6 @@
   "name": "Ben Meyers",
   "team": "SEA",
   "number": 59
- },
- "8483497": {
-  "name": "Jani Nyman",
-  "team": "SEA",
-  "number": 38
  },
  "8482713": {
   "name": "Mackie Samoskevich",
