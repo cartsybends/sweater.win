@@ -64,6 +64,11 @@
   "team": "BOS",
   "number": 51
  },
+ "8482634": {
+  "name": "Alex Steeves",
+  "team": "BOS",
+  "number": 21
+ },
  "8478401": {
   "name": "Pavel Zacha",
   "team": "BOS",
@@ -1294,6 +1299,11 @@
   "team": "NJD",
   "number": 39
  },
+ "8483397": {
+  "name": "Marc McLaughlin",
+  "team": "NJD",
+  "number": 21
+ },
  "8478414": {
   "name": "Timo Meier",
   "team": "NJD",
@@ -1309,6 +1319,11 @@
   "team": "NJD",
   "number": 17
  },
+ "8484834": {
+  "name": "Ben Steeves",
+  "team": "NJD",
+  "number": 68
+ },
  "8479362": {
   "name": "Riley Tufte",
   "team": "NJD",
@@ -1323,6 +1338,11 @@
   "name": "Brenden Dillon",
   "team": "NJD",
   "number": 5
+ },
+ "8482194": {
+  "name": "Ethan Edwards",
+  "team": "NJD",
+  "number": 73
  },
  "8476462": {
   "name": "Dougie Hamilton",
@@ -1574,11 +1594,6 @@
   "team": "NYR",
   "number": 91
  },
- "8484236": {
-  "name": "Carey Terrance",
-  "team": "NYR",
-  "number": 62
- },
  "8480009": {
   "name": "Eeli Tolvanen",
   "team": "NYR",
@@ -1588,6 +1603,11 @@
   "name": "Joseph Veleno",
   "team": "NYR",
   "number": 90
+ },
+ "8476459": {
+  "name": "Mika Zibanejad",
+  "team": "NYR",
+  "number": 93
  },
  "8480434": {
   "name": "Sean Durzi",
@@ -1793,11 +1813,6 @@
   "name": "Connor Dewar",
   "team": "PIT",
   "number": 19
- },
- "8482993": {
-  "name": "Avery Hayes",
-  "team": "PIT",
-  "number": 85
  },
  "8485414": {
   "name": "Ben Kindel",
@@ -2164,11 +2179,6 @@
   "team": "CHI",
   "number": 30
  },
- "8481550": {
-  "name": "Adam Beckman",
-  "team": "COL",
-  "number": 34
- },
  "8486171": {
   "name": "T.J. Hughes",
   "team": "COL",
@@ -2203,11 +2213,6 @@
   "name": "Nathan MacKinnon",
   "team": "COL",
   "number": 29
- },
- "8482953": {
-  "name": "Taylor Makar",
-  "team": "COL",
-  "number": 16
  },
  "8480039": {
   "name": "Martin Necas",
@@ -2473,11 +2478,6 @@
   "name": "Michael McCarron",
   "team": "MIN",
   "number": 47
- },
- "8475752": {
-  "name": "Tyler Pitlick",
-  "team": "MIN",
-  "number": 19
  },
  "8485702": {
   "name": "Maxim Shabanov",
@@ -3104,6 +3104,11 @@
   "team": "ANA",
   "number": 77
  },
+ "8484238": {
+  "name": "Anton Wahlberg",
+  "team": "ANA",
+  "number": 24
+ },
  "8485512": {
   "name": "Tim Washe",
   "team": "ANA",
@@ -3313,11 +3318,6 @@
   "name": "Filip Hallander",
   "team": "EDM",
   "number": 19
- },
- "8483455": {
-  "name": "Isaac Howard",
-  "team": "EDM",
-  "number": 53
  },
  "8475786": {
   "name": "Zach Hyman",
