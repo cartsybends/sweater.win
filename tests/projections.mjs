@@ -8,6 +8,19 @@ test('zero production, zero remaining games and traded players are handled hones
 test('custom lengths, text inputs and future-only rate changes work',()=>{const r=M.calculate({goals:'10',assists:'15',gp:'20',seasonGames:'82',rate:'50'});assert.equal(r.pace.points,102.5);assert.equal(r.finish.points,63.75);const absent=M.calculate({goals:10,assists:15,gp:20,missed:84});assert.equal(absent.finish.points,25);});
 test('zero GP, empty fields, negatives, decimals and nonfinite inputs never produce NaN results',()=>{for(const patch of [{gp:0},{gp:''},{goals:-1},{assists:'x'},{gp:2.5},{seasonGames:0},{seasonGames:Infinity},{goals:NaN},{rate:301},{missed:-1}]){const r=M.calculate({goals:10,assists:15,gp:20,...patch});assert.equal(r.valid,false);assert(r.reason);}});
 test('every NHL player projection matches the recorded stats and club calendar',()=>{const data=JSON.parse(fs.readFileSync('projections_cache.json'));for(const p of data.players){const r=M.calculate({...p,seasonGames:84});if(!p.gp){assert.equal(r.valid,false);continue;}assert(r.valid);assert.equal(r.points,p.points);assert.equal(r.pace.points,p.points/p.gp*84);assert.equal(r.finish.points,p.points+p.points/p.gp*Math.max(0,84-(p.teamGP??p.gp)));assert(Math.abs(r.finish.goals+r.finish.assists-r.finish.points)<1e-8);}});
+test('100-point players qualify on the unrounded season finish at the current rate',()=>{
+ const players=[
+  {name:'Exactly 100',goals:20,assists:20,gp:28,teamGP:42,rate:50,missed:10},
+  {name:'Rounds to 100',goals:18,assists:18,gp:30,teamGP:31},
+  {name:'Only the full-season pace clears 100',goals:20,assists:20,gp:25,teamGP:55},
+  {name:'Above 100',goals:20,assists:20,gp:30,teamGP:33},
+  {name:'No appearances',goals:0,assists:0,gp:0,teamGP:33}
+ ];
+ assert.deepEqual(M.hundredPointPlayers(players.values(),84).map(({player,projectedPoints})=>[player.name,projectedPoints]),[
+  ['Above 100',108],['Exactly 100',100]
+ ]);
+ assert.deepEqual(M.hundredPointPlayers([],84),[]);
+});
 const share=createProjectionSharing(M),snapshot={v:1,mode:'players',start:2026,asof:'2026-11-12',seasonGames:84,rate:113,missed:3,player:{id:8482116,name:'Tim Stützle',pos:'C',team:'OTT',gp:20,goals:10,assists:15,points:25,teamGP:24}};
 test('shared links preserve Unicode names, recorded stats and single-percent scenarios',()=>{const restored=share.read(share.hash(snapshot));assert.deepEqual(restored,share.normalize(snapshot));assert.equal(restored.rate,113);assert.equal(M.calculate({...restored.player,...restored}).finish.points,25+1.25*1.13*57);assert.equal(share.filename(snapshot),'tim-stutzle-84-game-projection.png');});
 test('shared snapshots survive later live-stat updates without carrying remote image URLs',()=>{const data=share.normalize({...snapshot,player:{...snapshot.player,headshot:'https://untrusted.example/image.png',points:999}});assert.equal(data.player.points,25);assert(!('headshot'in data.player));const saved=share.hash(data);data.player.goals=50;assert.equal(share.read(saved).player.goals,10);});

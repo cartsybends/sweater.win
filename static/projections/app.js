@@ -6,6 +6,7 @@ let ppState={mode:ppSaved.mode==='manual'||!ppPlayers.size?'manual':'players',id
  seasonGames:Number.isInteger(ppSaved.seasonGames)&&ppSaved.seasonGames>=1&&ppSaved.seasonGames<=200?ppSaved.seasonGames:84,rate:Number.isFinite(ppSaved.rate)&&ppSaved.rate>=50&&ppSaved.rate<=150?ppSaved.rate:100,missed:Number.isInteger(ppSaved.missed)&&ppSaved.missed>=0&&ppSaved.missed<=200?ppSaved.missed:0,manual:{goals:'10',assists:'15',gp:'20',...(ppSaved.manual||{})}};
 if(!ppState.ids.length&&ppDefault)ppState.ids=[ppDefault];if(!ppState.ids.includes(ppState.selected))ppState.selected=ppState.ids[0];
 let ppReady=false,ppSearchResults=[],ppSearchIndex=-1,ppAnnouncementTimer=0,ppShared=null,ppSharedHash='';
+let ppHundredPointSnapshot;
 const ppFmt=n=>Number.isFinite(n)?Math.round(n).toLocaleString():'—',ppRate=n=>Number.isFinite(n)?n.toFixed(2):'—';
 const ppNorm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const ppSave=()=>store.set('sweater-projections',ppState);
@@ -40,6 +41,20 @@ function ppChart(p,r){
  const ax=x(r.gp),ay=y(r.points),bx=x(r.seasonGames),by=y(r.pace.points),fx=x(r.finish.gp),fy=y(r.finish.points);
  return `<svg viewBox="0 0 520 285" role="img" aria-labelledby="ppChartTitle ppChartDesc"><title id="ppChartTitle">${esc(p.name)} point projection</title><desc id="ppChartDesc">${r.points} points in ${r.gp} games. ${ppFmt(r.pace.points)} points over ${r.seasonGames} games at the current rate. Projected finish: ${ppFmt(r.finish.points)} points in ${r.finish.gp} player appearances.</desc>${[0,.25,.5,.75,1].map(t=>`<line x1="42" x2="484" y1="${y(maxY*t)}" y2="${y(maxY*t)}" stroke="var(--line)"/><text x="32" y="${y(maxY*t)+4}" text-anchor="end" fill="var(--muted)" font-size="10">${Math.round(maxY*t)}</text>`).join('')}<line x1="42" y1="240" x2="${bx}" y2="${by}" stroke="var(--muted)" stroke-width="2" opacity=".45"/><line x1="${ax}" y1="${ay}" x2="${fx}" y2="${fy}" stroke="var(--link)" stroke-width="3" stroke-dasharray="6 5"/><line x1="${ax}" x2="${ax}" y1="${ay}" y2="240" stroke="var(--muted)" stroke-dasharray="2 5" opacity=".4"/><circle cx="${bx}" cy="${by}" r="4" fill="var(--link)"/><circle cx="${fx}" cy="${fy}" r="5" fill="var(--link)"/><circle cx="${ax}" cy="${ay}" r="5" fill="var(--panel)" stroke="var(--fg)" stroke-width="2"/>${[0,.25,.5,.75,1].map(t=>`<text x="${x(maxX*t)}" y="261" text-anchor="middle" fill="var(--muted)" font-size="10">${Math.round(maxX*t)}</text>`).join('')}<text x="263" y="281" text-anchor="middle" fill="var(--muted)" font-size="9">GAMES PLAYED</text><text x="${Math.min(475,Math.max(62,fx))}" y="${Math.max(17,fy-13)}" text-anchor="middle" fill="var(--link)" font-size="12" font-weight="700">${ppFmt(r.finish.points)}</text></svg>`;
 }
+function ppRenderHundredPointPlayers(){
+ const panel=$('ppHundredPointPanel');
+ panel.hidden=ppState.mode!=='players'||!!ppShared||!ppPlayers.size;
+ if(panel.hidden||ppHundredPointSnapshot===PROJECTION_DATA.players)return;
+ const seasonGames=PROJECTION_DATA.season_games??84;
+ const leaders=ppModel.hundredPointPlayers(ppPlayers.values(),seasonGames);
+ $('ppHundredPointBasis').textContent=`Current scoring rates · ${seasonGames}-game season`;
+ $('ppHundredPointTable').hidden=!leaders.length;
+ $('ppHundredPointEmpty').hidden=!!leaders.length;
+ $('ppHundredPointRows').innerHTML=leaders.map(({player,projectedPoints})=>
+  `<tr><td><b>${esc(player.name)}</b>${player.team?`<small>${esc(player.team)}</small>`:''}</td><td>${ppFmt(player.points)}</td><td>${ppFmt(projectedPoints)}</td></tr>`
+ ).join('');
+ ppHundredPointSnapshot=PROJECTION_DATA.players;
+}
 function ppRender(){
  ppState.missed=Math.min(ppState.missed,Number.isInteger(ppState.seasonGames)?ppState.seasonGames:84);$('ppMissed').max=Number.isInteger(ppState.seasonGames)?ppState.seasonGames:84;
  const manual=ppState.mode==='manual',p=ppCurrent(),r=ppResult(p),valid=r.valid;
@@ -67,6 +82,7 @@ function ppRender(){
  $('ppRemaining').textContent=valid?`${r.clubRemaining} games remain ${!manual&&p.team?'for '+p.team:'in the selected schedule'}. Projection assumes ${r.remaining} more appearances.`:'';
  $('ppChart').innerHTML=ppChart(p||{name:'Your stat line'},r);$('ppCompareLength').textContent=`${ppState.seasonGames||'—'}-game projection`;
  $('ppCompareRows').innerHTML=ppState.ids.map(id=>{const q=ppPlayer(id),n=ppResult(q);return `<tr class="${id===ppState.selected?'on':''}"><td><button type="button" data-pp-focus="${id}">${esc(q.name)}<small>${esc(q.team||'NHL')} · ${q.pos}</small></button></td><td>${q.gp}</td><td>${q.points}</td><td>${n.valid?ppRate(n.ppg):'—'}</td><td>${n.valid?ppFmt(n.finish.points):'—'}</td></tr>`;}).join('');
+ ppRenderHundredPointPlayers();
  ppRenderShare(p,r,manual);
  ppFeedStatus();ppStartFeed();
  clearTimeout(ppAnnouncementTimer);ppAnnouncementTimer=setTimeout(()=>{$('ppAnnouncement').textContent=valid?`${ppState.seasonGames}-game projection: ${ppFmt(r.finish.points)} points. ${ppAdjustmentText(ppState)}.`:r.reason;},200);

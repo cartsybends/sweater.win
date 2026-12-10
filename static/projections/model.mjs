@@ -11,5 +11,12 @@ export const POINT_PROJECTIONS=(()=>{
    pace:{goals:gpg*seasonGames,assists:apg*seasonGames,points:ppg*seasonGames},
    finish:{goals:goals+gpg*factor*remaining,assists:assists+apg*factor*remaining,points:points+ppg*factor*remaining,gp:gp+remaining}};
  }
- return Object.freeze({calculate,number});
+ function hundredPointPlayers(players, seasonGames){
+  return Array.from(players, player=>{
+   const result=calculate({...player,seasonGames,rate:100,missed:0});
+   return {player,projectedPoints:result.finish?.points};
+  }).filter(({projectedPoints})=>projectedPoints>=100)
+    .sort((a,b)=>b.projectedPoints-a.projectedPoints||a.player.name.localeCompare(b.player.name));
+ }
+ return Object.freeze({calculate,number,hundredPointPlayers});
 })();
