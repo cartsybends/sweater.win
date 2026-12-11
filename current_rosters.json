@@ -714,11 +714,6 @@
   "team": "OTT",
   "number": 10
  },
- "8484759": {
-  "name": "Carter Yakemchuk",
-  "team": "OTT",
-  "number": 26
- },
  "8482245": {
   "name": "Artem Zub",
   "team": "OTT",
@@ -768,6 +763,11 @@
   "name": "Brandon Hagel",
   "team": "TBL",
   "number": 38
+ },
+ "8478424": {
+  "name": "Jansen Harkins",
+  "team": "TBL",
+  "number": 10
  },
  "8480995": {
   "name": "Pontus Holmberg",
@@ -1324,11 +1324,6 @@
   "team": "NJD",
   "number": 68
  },
- "8479362": {
-  "name": "Riley Tufte",
-  "team": "NJD",
-  "number": 10
- },
  "8480990": {
   "name": "Declan Chisholm",
   "team": "NJD",
@@ -1413,6 +1408,11 @@
   "name": "Pierre Engvall",
   "team": "NYI",
   "number": 18
+ },
+ "8483441": {
+  "name": "Quinn Finley",
+  "team": "NYI",
+  "number": 12
  },
  "8482476": {
   "name": "Emil Heineman",
@@ -1533,11 +1533,6 @@
   "name": "Pavel Dorofeyev",
   "team": "NYR",
   "number": 16
- },
- "8475413": {
-  "name": "Justin Dowling",
-  "team": "NYR",
-  "number": 37
  },
  "8478446": {
   "name": "Glenn Gawdin",
@@ -2789,11 +2784,6 @@
   "team": "UTA",
   "number": 65
  },
- "8484388": {
-  "name": "Daniil But",
-  "team": "UTA",
-  "number": 50
- },
  "8479619": {
   "name": "Michael Carcone",
   "team": "UTA",
@@ -2863,11 +2853,6 @@
   "name": "Nick DeSimone",
   "team": "UTA",
   "number": 57
- },
- "8483436": {
-  "name": "Artem Duda",
-  "team": "UTA",
-  "number": 84
  },
  "8481708": {
   "name": "Zac Jones",
@@ -3563,6 +3548,11 @@
   "name": "Jagger Firkus",
   "team": "SEA",
   "number": 57
+ },
+ "8484168": {
+  "name": "Oscar Fisker Molgaard",
+  "team": "SEA",
+  "number": 78
  },
  "8477919": {
   "name": "Frederick Gaudreau",
