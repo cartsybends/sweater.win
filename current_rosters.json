@@ -169,11 +169,6 @@
   "team": "BUF",
   "number": 29
  },
- "8480802": {
-  "name": "Ryan McLeod",
-  "team": "BUF",
-  "number": 71
- },
  "8480064": {
   "name": "Josh Norris",
   "team": "BUF",
@@ -787,7 +782,7 @@
  "8482518": {
   "name": "Lucas Mercuri",
   "team": "TBL",
-  "number": 75
+  "number": 11
  },
  "8481624": {
   "name": "Ilya Mikheyev",
@@ -1554,6 +1549,11 @@
   "team": "NYR",
   "number": 13
  },
+ "8480802": {
+  "name": "Ryan McLeod",
+  "team": "NYR",
+  "number": 71
+ },
  "8476468": {
   "name": "J.T. Miller",
   "team": "NYR",
@@ -1604,6 +1604,11 @@
   "team": "NYR",
   "number": 93
  },
+ "8481743": {
+  "name": "Marc Del Gaizo",
+  "team": "NYR",
+  "number": 27
+ },
  "8480434": {
   "name": "Sean Durzi",
   "team": "NYR",
@@ -1633,11 +1638,6 @@
   "name": "Matthew Robertson",
   "team": "NYR",
   "number": 29
- },
- "8482073": {
-  "name": "Braden Schneider",
-  "team": "NYR",
-  "number": 4
  },
  "8485957": {
   "name": "Alberts Smits",
@@ -1733,11 +1733,6 @@
   "name": "Simon Benoit",
   "team": "PHI",
   "number": 44
- },
- "8484148": {
-  "name": "Oliver Bonk",
-  "team": "PHI",
-  "number": 59
  },
  "8482142": {
   "name": "Jamie Drysdale",
@@ -2179,6 +2174,11 @@
   "team": "COL",
   "number": 13
  },
+ "8484497": {
+  "name": "Maros Jedlicka",
+  "team": "COL",
+  "number": 55
+ },
  "8475172": {
   "name": "Nazem Kadri",
   "team": "COL",
@@ -2408,11 +2408,6 @@
   "name": "Tyler Myers",
   "team": "DAL",
   "number": 57
- },
- "8485468": {
-  "name": "Trey Taylor",
-  "team": "DAL",
-  "number": 27
  },
  "8479193": {
   "name": "Casey DeSmith",
@@ -2728,6 +2723,11 @@
   "name": "Alexey Toropchenko",
   "team": "STL",
   "number": 13
+ },
+ "8477573": {
+  "name": "Nathan Walker",
+  "team": "STL",
+  "number": 26
  },
  "8482111": {
   "name": "Justin Barron",
