@@ -94,6 +94,11 @@
   "team": "BOS",
   "number": 75
  },
+ "8480887": {
+  "name": "Jordan Harris",
+  "team": "BOS",
+  "number": 43
+ },
  "8476854": {
   "name": "Hampus Lindholm",
   "team": "BOS",
@@ -363,6 +368,11 @@
   "name": "Samuel Montembeault",
   "team": "DET",
   "number": 32
+ },
+ "8485545": {
+  "name": "Michal Postava",
+  "team": "DET",
+  "number": 35
  },
  "8480193": {
   "name": "Daniil Tarasov",
@@ -949,6 +959,11 @@
   "team": "TOR",
   "number": 58
  },
+ "8484805": {
+  "name": "Ben Danford",
+  "team": "TOR",
+  "number": 38
+ },
  "8475171": {
   "name": "Oliver Ekman-Larsson",
   "team": "TOR",
@@ -993,6 +1008,11 @@
   "name": "Chris Tanev",
   "team": "TOR",
   "number": 8
+ },
+ "8482515": {
+  "name": "Artur Akhtyamov",
+  "team": "TOR",
+  "number": 70
  },
  "8475683": {
   "name": "Sergei Bobrovsky",
@@ -1734,6 +1754,11 @@
   "team": "PHI",
   "number": 44
  },
+ "8484148": {
+  "name": "Oliver Bonk",
+  "team": "PHI",
+  "number": 59
+ },
  "8482142": {
   "name": "Jamie Drysdale",
   "team": "PHI",
@@ -1764,10 +1789,10 @@
   "team": "PHI",
   "number": 8
  },
- "8482783": {
-  "name": "Aleksei Kolosov",
+ "8481707": {
+  "name": "Erik Portillo",
   "team": "PHI",
-  "number": 35
+  "number": 30
  },
  "8478435": {
   "name": "Dan Vladar",
@@ -2144,11 +2169,6 @@
   "team": "CHI",
   "number": 55
  },
- "8482067": {
-  "name": "Connor Mackey",
-  "team": "CHI",
-  "number": 15
- },
  "8483506": {
   "name": "Sam Rinzel",
   "team": "CHI",
@@ -2173,11 +2193,6 @@
   "name": "T.J. Hughes",
   "team": "COL",
   "number": 13
- },
- "8484497": {
-  "name": "Maros Jedlicka",
-  "team": "COL",
-  "number": 55
  },
  "8475172": {
   "name": "Nazem Kadri",
@@ -3639,11 +3654,6 @@
   "team": "SEA",
   "number": 62
  },
- "8482866": {
-  "name": "Ville Ottavainen",
-  "team": "SEA",
-  "number": 46
- },
  "8478916": {
   "name": "Joey Daccord",
   "team": "SEA",
@@ -3653,11 +3663,6 @@
   "name": "Philipp Grubauer",
   "team": "SEA",
   "number": 31
- },
- "8483668": {
-  "name": "Nikke Kokko",
-  "team": "SEA",
-  "number": 39
  },
  "8484801": {
   "name": "Macklin Celebrini",
@@ -3793,11 +3798,6 @@
   "name": "Filip Chytil",
   "team": "VAN",
   "number": 77
- },
- "8485385": {
-  "name": "Braeden Cootes",
-  "team": "VAN",
-  "number": 86
  },
  "8481032": {
   "name": "Paul Cotter",

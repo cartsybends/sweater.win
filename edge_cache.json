@@ -7896,32 +7896,6 @@
     }
    ]
   },
-  "8482067": {
-   "id": 8482067,
-   "season": "20252026",
-   "shot": 87.03,
-   "speed": 19.6,
-   "bursts20": 0,
-   "miles": 1.89,
-   "distance": 5.45,
-   "total": 2,
-   "hd": 0,
-   "mid": 2,
-   "long": 0,
-   "hdPct": 0.0,
-   "midPct": 0.0,
-   "longPct": 0.0,
-   "oz": 0.4561,
-   "nz": 0.166,
-   "dz": 0.3779,
-   "areas": [
-    {
-     "area": "High Slot",
-     "shots": 2,
-     "pct": null
-    }
-   ]
-  },
   "8482807": {
    "id": 8482807,
    "season": "20252026",
@@ -30967,6 +30941,67 @@
     }
    ]
   },
+  "8477573": {
+   "id": 8477573,
+   "season": "20252026",
+   "shot": 82.68,
+   "speed": 22.82,
+   "bursts20": 67,
+   "miles": 2.48,
+   "distance": 86.83,
+   "total": 38,
+   "hd": 16,
+   "mid": 8,
+   "long": 7,
+   "hdPct": 0.25,
+   "midPct": 0.0,
+   "longPct": 0.0,
+   "oz": 0.3977,
+   "nz": 0.1783,
+   "dz": 0.4241,
+   "areas": [
+    {
+     "area": "Low Slot",
+     "shots": 14,
+     "pct": null
+    },
+    {
+     "area": "L Circle",
+     "shots": 5,
+     "pct": null
+    },
+    {
+     "area": "L Point",
+     "shots": 4,
+     "pct": null
+    },
+    {
+     "area": "High Slot",
+     "shots": 3,
+     "pct": null
+    },
+    {
+     "area": "Crease",
+     "shots": 2,
+     "pct": null
+    },
+    {
+     "area": "Offensive Neutral Zone",
+     "shots": 2,
+     "pct": null
+    },
+    {
+     "area": "Outside L",
+     "shots": 2,
+     "pct": null
+    },
+    {
+     "area": "Outside R",
+     "shots": 2,
+     "pct": null
+    }
+   ]
+  },
   "8484230": {
    "id": 8484230,
    "season": "20252026",
@@ -35413,26 +35448,6 @@
      "pct": null
     }
    ]
-  },
-  "8485385": {
-   "id": 8485385,
-   "season": "20252026",
-   "shot": null,
-   "speed": 20.03,
-   "bursts20": 1,
-   "miles": 1.87,
-   "distance": 5.3,
-   "total": 0,
-   "hd": 0,
-   "mid": 0,
-   "long": 0,
-   "hdPct": 0.0,
-   "midPct": 0.0,
-   "longPct": 0.0,
-   "oz": 0.3698,
-   "nz": 0.1636,
-   "dz": 0.4666,
-   "areas": []
   },
   "8475848": {
    "id": 8475848,
@@ -40246,63 +40261,84 @@
     }
    ]
   },
-  "8477573": {
-   "id": 8477573,
+  "8484148": {
+   "id": 8484148,
    "season": "20252026",
-   "shot": 82.68,
-   "speed": 22.82,
-   "bursts20": 67,
-   "miles": 2.48,
-   "distance": 86.83,
-   "total": 38,
-   "hd": 16,
-   "mid": 8,
-   "long": 7,
-   "hdPct": 0.25,
+   "shot": 80.03,
+   "speed": 17.79,
+   "bursts20": 0,
+   "miles": 2.26,
+   "distance": 2.26,
+   "total": 1,
+   "hd": 0,
+   "mid": 0,
+   "long": 1,
+   "hdPct": 0.0,
    "midPct": 0.0,
-   "longPct": 0.0,
-   "oz": 0.3977,
-   "nz": 0.1783,
-   "dz": 0.4241,
+   "longPct": 1.0,
+   "oz": 0.3976,
+   "nz": 0.1679,
+   "dz": 0.4344,
    "areas": [
     {
-     "area": "Low Slot",
-     "shots": 14,
+     "area": "Center Point",
+     "shots": 1,
      "pct": null
-    },
+    }
+   ]
+  },
+  "8480887": {
+   "id": 8480887,
+   "season": "20252026",
+   "shot": 83.5,
+   "speed": 20.95,
+   "bursts20": 3,
+   "miles": 2.67,
+   "distance": 18.13,
+   "total": 12,
+   "hd": 1,
+   "mid": 3,
+   "long": 4,
+   "hdPct": 0.0,
+   "midPct": 0.3333,
+   "longPct": 0.0,
+   "oz": 0.418,
+   "nz": 0.1876,
+   "dz": 0.3944,
+   "areas": [
     {
      "area": "L Circle",
-     "shots": 5,
-     "pct": null
-    },
-    {
-     "area": "L Point",
-     "shots": 4,
-     "pct": null
-    },
-    {
-     "area": "High Slot",
      "shots": 3,
      "pct": null
     },
     {
-     "area": "Crease",
+     "area": "L Point",
+     "shots": 3,
+     "pct": null
+    },
+    {
+     "area": "Beyond Red Line",
      "shots": 2,
+     "pct": null
+    },
+    {
+     "area": "Center Point",
+     "shots": 1,
+     "pct": null
+    },
+    {
+     "area": "Low Slot",
+     "shots": 1,
      "pct": null
     },
     {
      "area": "Offensive Neutral Zone",
-     "shots": 2,
+     "shots": 1,
      "pct": null
     },
     {
      "area": "Outside L",
-     "shots": 2,
-     "pct": null
-    },
-    {
-     "area": "Outside R",
-     "shots": 2,
+     "shots": 1,
      "pct": null
     }
    ]
@@ -40376,6 +40412,7 @@
   "8484786",
   "8484790",
   "8484803",
+  "8484805",
   "8484834",
   "8484859",
   "8484987",
