@@ -699,6 +699,11 @@
   "team": "OTT",
   "number": 72
  },
+ "8483435": {
+  "name": "Jorian Donovan",
+  "team": "OTT",
+  "number": 56
+ },
  "8482095": {
   "name": "Tyler Kleven",
   "team": "OTT",
@@ -718,6 +723,11 @@
   "name": "Jordan Spence",
   "team": "OTT",
   "number": 10
+ },
+ "8484759": {
+  "name": "Carter Yakemchuk",
+  "team": "OTT",
+  "number": 26
  },
  "8482245": {
   "name": "Artem Zub",
@@ -768,11 +778,6 @@
   "name": "Brandon Hagel",
   "team": "TBL",
   "number": 38
- },
- "8478424": {
-  "name": "Jansen Harkins",
-  "team": "TBL",
-  "number": 10
  },
  "8480995": {
   "name": "Pontus Holmberg",
@@ -1908,6 +1913,11 @@
   "name": "Kris Letang",
   "team": "PIT",
   "number": 58
+ },
+ "8482470": {
+  "name": "Ilya Solovyov",
+  "team": "PIT",
+  "number": 7
  },
  "8481056": {
   "name": "Spencer Stastney",
