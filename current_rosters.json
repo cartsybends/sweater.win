@@ -744,6 +744,11 @@
   "team": "OTT",
   "number": 35
  },
+ "8481720": {
+  "name": "Nick Abruzzese",
+  "team": "TBL",
+  "number": 80
+ },
  "8478519": {
   "name": "Anthony Cirelli",
   "team": "TBL",
@@ -783,11 +788,6 @@
   "name": "Pontus Holmberg",
   "team": "TBL",
   "number": 29
- },
- "8483752": {
-  "name": "Dominic James",
-  "team": "TBL",
-  "number": 17
  },
  "8476453": {
   "name": "Nikita Kucherov",
@@ -894,11 +894,6 @@
   "team": "TOR",
   "number": 24
  },
- "8485467": {
-  "name": "Luke Haymes",
-  "team": "TOR",
-  "number": 37
- },
  "8478057": {
   "name": "Dakota Joshua",
   "team": "TOR",
@@ -959,11 +954,6 @@
   "team": "TOR",
   "number": 3
  },
- "8484464": {
-  "name": "Noah Chadwick",
-  "team": "TOR",
-  "number": 58
- },
  "8484805": {
   "name": "Ben Danford",
   "team": "TOR",
@@ -978,11 +968,6 @@
   "name": "Jake McCabe",
   "team": "TOR",
   "number": 22
- },
- "8484287": {
-  "name": "Cole McWard",
-  "team": "TOR",
-  "number": 82
  },
  "8477541": {
   "name": "Dakota Mermis",
@@ -1013,11 +998,6 @@
   "name": "Chris Tanev",
   "team": "TOR",
   "number": 8
- },
- "8482515": {
-  "name": "Artur Akhtyamov",
-  "team": "TOR",
-  "number": 70
  },
  "8475683": {
   "name": "Sergei Bobrovsky",
@@ -1318,11 +1298,6 @@
   "name": "Anthony Mantha",
   "team": "NJD",
   "number": 39
- },
- "8483397": {
-  "name": "Marc McLaughlin",
-  "team": "NJD",
-  "number": 21
  },
  "8478414": {
   "name": "Timo Meier",
@@ -1794,10 +1769,10 @@
   "team": "PHI",
   "number": 8
  },
- "8481707": {
-  "name": "Erik Portillo",
+ "8482783": {
+  "name": "Aleksei Kolosov",
   "team": "PHI",
-  "number": 30
+  "number": 35
  },
  "8478435": {
   "name": "Dan Vladar",
@@ -2484,6 +2459,11 @@
   "team": "MIN",
   "number": 38
  },
+ "8481560": {
+  "name": "Arthur Kaliyev",
+  "team": "MIN",
+  "number": 48
+ },
  "8478864": {
   "name": "Kirill Kaprizov",
   "team": "MIN",
@@ -2748,11 +2728,6 @@
   "name": "Alexey Toropchenko",
   "team": "STL",
   "number": 13
- },
- "8477573": {
-  "name": "Nathan Walker",
-  "team": "STL",
-  "number": 26
  },
  "8482111": {
   "name": "Justin Barron",
@@ -3209,11 +3184,6 @@
   "team": "CGY",
   "number": 43
  },
- "8479423": {
-  "name": "Alex Nylander",
-  "team": "CGY",
-  "number": 93
- },
  "8482747": {
   "name": "Brennan Othmann",
   "team": "CGY",
@@ -3353,11 +3323,6 @@
   "name": "Kasperi Kapanen",
   "team": "EDM",
   "number": 42
- },
- "8482759": {
-  "name": "Viljami Marjala",
-  "team": "EDM",
-  "number": 57
  },
  "8478402": {
   "name": "Connor McDavid",
@@ -3993,6 +3958,11 @@
   "name": "Victor Olofsson",
   "team": "VGK",
   "number": 95
+ },
+ "8480007": {
+  "name": "Jonas Rondbjerg",
+  "team": "VGK",
+  "number": 46
  },
  "8475913": {
   "name": "Mark Stone",
