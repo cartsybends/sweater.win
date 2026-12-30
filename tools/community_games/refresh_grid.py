@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 import hashlib
+from http.client import HTTPException
 import importlib.util
 import json
 from pathlib import Path
@@ -139,20 +140,17 @@ def refresh(bank, today, fetch):
     sources = []
 
     def request(kind, report):
-        params = {'isAggregate': 'false' if report == 'summary' else 'true',
-                  'isGame': 'false', 'start': 0, 'limit': -1, 'cayenneExp': 'gameTypeId=2'}
-        if report == 'summary':
-            params['cayenneExp'] += f' and seasonId>={cutoff + 1}{cutoff + 2} and seasonId<={through}{through + 1}'
+        # NHL Stats requires an ordered season range and playerId as the last
+        # sort key. Bios need career totals, including pre-cutoff seasons.
+        first = cutoff + 1 if report == 'summary' else 1917
+        keys = ('seasonId', 'playerId') if report == 'summary' else ('playerId',)
+        params = {
+            'isAggregate': 'false' if report == 'summary' else 'true',
+            'isGame': 'false', 'limit': 100,
+            'sort': json.dumps([{'property': key, 'direction': 'ASC'} for key in keys], separators=(',', ':')),
+            'cayenneExp': f'gameTypeId=2 and seasonId<={through}{through + 1} and seasonId>={first}{first + 1}',
+        }
         endpoint = f'https://api.nhle.com/stats/rest/en/{kind}/{report}?'
-        url = endpoint + urllib.parse.urlencode(params)
-        document, audit = fetch(f'{kind}-{report}.json', url)
-        if len(document['data']) == document['total']:
-            return kind, report, document, [audit]
-
-        # A bulk request can return only the first page. Restart with a stable
-        # order and advance by the actual row count, which can be below the limit.
-        keys = ('playerId', 'seasonId') if report == 'summary' else ('playerId',)
-        params.update(limit=1000, sort=json.dumps([{'property': key, 'direction': 'ASC'} for key in keys]))
         rows, audits, seen = [], [], set()
         total = None
         while total is None or len(rows) < total:
@@ -226,6 +224,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--responses', type=Path, help='Explicit response directory for reproducible offline review')
     parser.add_argument('--out', type=Path, default=OUTPUT)
+    parser.add_argument('--allow-cached', action='store_true',
+                        help='Let the daily site build use a validated snapshot if the NHL refresh fails')
     args = parser.parse_args()
 
     def fetch(name, url):
@@ -242,9 +242,17 @@ def main():
         return json.loads(raw), {'url': url, 'sha256': hashlib.sha256(raw).hexdigest()}
 
     bank = json.loads((ROOT / 'static/community-games/data.json').read_text())
-    snapshot = refresh(bank, datetime.now(ZoneInfo('America/New_York')).date(), fetch)
-    if args.out.exists():
-        preserve_verified_connections(json.loads(args.out.read_text()), snapshot)
+    previous = json.loads(args.out.read_text()) if args.out.exists() else None
+    try:
+        snapshot = refresh(bank, datetime.now(ZoneInfo('America/New_York')).date(), fetch)
+        if previous is not None:
+            preserve_verified_connections(previous, snapshot)
+    except (OSError, HTTPException, ValueError, KeyError) as exc:
+        if not args.allow_cached or previous is None:
+            raise
+        attach_updates(bank, previous)
+        print(f"::warning::Grid refresh failed ({exc}). Using verified data from {previous['asof']}.")
+        return
     temporary = args.out.with_suffix('.tmp')
     temporary.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')) + '\n')
     temporary.replace(args.out)

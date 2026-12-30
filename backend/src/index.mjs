@@ -8,11 +8,13 @@ import {handleGameCenter} from './game-center.mjs';
 import {handleGamePreview} from './game-preview.mjs';
 import {handleTeamLeaders} from './team-leaders.mjs';
 import {handleTeamSchedule} from './team-schedule.mjs';
+import {handleRosterLineup} from './roster-lineup.mjs';
 function logRefresh(label,result){
   if(['dispatched','github_error','unavailable','feed_unavailable','invalid_feed','invalid_runs'].includes(result.status))console.log(label,result);
 }
 export default {
   async fetch(request,env,ctx) {
+    const roster=await handleRosterLineup(request,env);if(roster)return roster;
     const schedule=await handleTeamSchedule(request,env);if(schedule)return schedule;
     const leaders=await handleTeamLeaders(request,env);if(leaders)return leaders;
     const preview=await handleGamePreview(request,env,ctx);if(preview)return preview;

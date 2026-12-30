@@ -5,6 +5,21 @@ This project targets the existing `sweater-api` Worker and its `DB` binding to
 and Party Mode implementation. `src/index.mjs` routes analytics, Grid popularity and live hockey paths to
 their respective handlers; other requests retain their existing behavior.
 
+## Roster Recall
+
+`GET /api/roster/lineup?team=BOS` checks the club's latest final NHL game on
+demand. The Worker caches each club's check for 15 seconds. It ranks forward
+trios and defense pairs by shared regulation five-on-five time, matching the
+daily builder. If the shift chart is late, the box score supplies a provisional
+lineup in ice-time order. The next check retries the chart. The response also
+includes the active roster for Unlimited when available.
+
+The game checks on open and every 15 seconds while the pregame screen is
+visible. Starting a round freezes its board. Daily and archive answers always
+come from the scheduled player IDs so leaderboard scoring stays consistent.
+The built-in lineup remains available during outages. No new bindings or
+scheduled jobs are required.
+
 ## Live game percentages
 
 `GET /api/playoffs/live?date=YYYY-MM-DD` reads the official NHL score/clock and
