@@ -4,7 +4,10 @@ from datetime import date
 import importlib.util
 import json
 from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,8 +114,36 @@ class GridRefresh(unittest.TestCase):
         snapshot = refresh.refresh(bank, date(2026, 10, 15), fetch)
         self.assertEqual(snapshot['players'], [])
         self.assertEqual(len(urls), 4)
-        self.assertTrue(all('gameTypeId%3D2' in url for url in urls))
-        self.assertTrue(all('seasonId%3E%3D20262027' in url for url in urls if '/summary?' in url))
+        for url in urls:
+            summary = '/summary?' in url
+            params = parse_qs(urlsplit(url).query)
+            first = '20262027' if summary else '19171918'
+            self.assertEqual(params['cayenneExp'], [f'gameTypeId=2 and seasonId<=20262027 and seasonId>={first}'])
+            self.assertEqual(params['isAggregate'], ['false' if summary else 'true'])
+            self.assertEqual(params['limit'], ['100'])
+            keys = ['seasonId', 'playerId'] if summary else ['playerId']
+            self.assertEqual(json.loads(params['sort'][0]), [{'property': k, 'direction': 'ASC'} for k in keys])
+
+    def test_nhl_outage_can_only_fall_back_to_an_existing_verified_grid(self):
+        error = HTTPError('https://api.nhle.com/', 400, 'Bad Request', {}, None)
+        with tempfile.TemporaryDirectory() as directory, patch.object(refresh, 'refresh', side_effect=error):
+            path = Path(directory) / 'grid.json'
+            args = ['refresh_grid.py', '--out', str(path)]
+            with patch('sys.argv', args + ['--allow-cached']):
+                with self.assertRaises(HTTPError):
+                    refresh.main()
+                previous = (ROOT / 'grid_current_cache.json').read_bytes()
+                path.write_bytes(previous)
+                with patch('builtins.print') as log:
+                    refresh.main()
+                self.assertIn('::warning::', log.call_args.args[0])
+                self.assertEqual(path.read_bytes(), previous)
+                path.write_text(json.dumps({**json.loads(previous), 'bank_sha256': 'wrong'}))
+                with self.assertRaisesRegex(ValueError, 'immutable bank'):
+                    refresh.main()
+            path.write_bytes(previous)
+            with patch('sys.argv', args), self.assertRaises(HTTPError):
+                refresh.main()
 
     def test_short_nhl_reports_use_all_pages_and_reject_duplicate_rows(self):
         bank = {'team_cutoff': 2025, 'players': [[1, 'Existing Player', 'C', 'CAN', 1, False, 2025, 2025, {'SEA': 1}, 2000]]}

@@ -3992,6 +3992,8 @@ TEMPLATE = r'''<!DOCTYPE html>
 // ======================= data (filled in by build_sweater.py) =======================
 const PLAYERS = /*__PLAYERS__*/[].sort((a, b) => a.id - b.id);
 const ROSTER_PLAYERS = /*__ROSTER_PLAYERS__*/[].sort((a, b) => a.id - b.id);
+// Past answers must remain searchable without joining today's Unlimited rosters.
+const ROSTER_ARCHIVE = /*__ROSTER_ARCHIVE__*/[];
 const ROSTER_LINEUPS = /*__ROSTER_LINEUPS__*/{};
 const EDGE_DATA = /*__EDGE_DATA__*/[];
 const BUILT = "/*__BUILT__*/";
@@ -4030,7 +4032,7 @@ const TEAM_CAREERS = /*__TEAM_CAREERS__*/[];
 const TEAM_HISTORY = /*__TEAM_HISTORY__*/{}; // compact historical regular-season rows, built server-side
 const BEST_NATIONALITIES = /*__BEST_NATIONALITIES__*/{};
 const TEAM_DIV_ORDER = ["A","M","C","P"];
-const BYID = new Map([...ROSTER_PLAYERS, ...PLAYERS].map(p => [p.id, p]));
+const BYID = new Map([...ROSTER_ARCHIVE, ...ROSTER_PLAYERS, ...PLAYERS].map(p => [p.id, p]));
 const EDGE_BYID = new Map(EDGE_DATA.map(e => [Number(e.id), e]));
 const EDGE_POOL = EDGE_DATA.map(e => {
   const p = BYID.get(Number(e.id));
@@ -4794,8 +4796,86 @@ const rosterOf = team => ROSTER_PLAYERS.filter(p => p.team === team).map(p => p.
 const RO_TEAMS = Object.keys(TEAMS).filter(t => rosterOf(t).length >= 10);
 const nameKey = s => norm(s).replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
 const roPlayerSort = (a, b) => (Number(a.number) || 999) - (Number(b.number) || 999) || a.name.localeCompare(b.name);
+const roPlayer = (t, id) => t.players?.get(id) || BYID.get(id);
+function roSearchPlayers() {
+  const t = S.roster.target;
+  const pool = new Map(PLAYERS.map(p => [p.id, p]));
+  for (const id of t.ids) pool.set(id, roPlayer(t, id));
+  return [...pool.values()];
+}
+function roSource(t) {
+  $("roTotal").textContent = t.ids.length;
+  const live = t.lineup || ROSTER_LINEUPS[t.team];
+  if (!live?.date) {
+    $("roSource").textContent = "Last-game line data unavailable · using position-based roster layout";
+    return;
+  }
+  const day = new Date(live.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const source = live.method === "shifts" ? "5-on-5 shift combinations" : "players dressed / TOI order";
+  $("roSource").textContent = `Lineup from ${day} ${live.home ? "vs" : "at"} ${teamName(live.opp)} · ${source}`;
+}
+function roApplyLatest(t, data) {
+  const next = data?.lineup, old = t.lineup || ROSTER_LINEUPS[t.team];
+  if (data?.team !== t.team || !Number.isSafeInteger(next?.game) || !TEAMS[next.opp] ||
+      !/^\d{4}-\d\d-\d\d$/.test(next.date) || !["shifts", "dressed"].includes(next.method) ||
+      ![next.f, next.d, next.g].every(Array.isArray) || ![...next.f, ...next.d].every(Array.isArray) ||
+      old?.date > next.date || (old?.date === next.date && old.game > next.game)) return;
+  if (old?.game !== next.game || old.method !== "shifts" || next.method === "shifts") t.lineup = next;
+  // Daily IDs are also used by the leaderboard. Only Unlimited takes a new player pool.
+  const players = data.players;
+  if (mode === "unlimited" && Array.isArray(players) && players.length >= 18 &&
+      players.every(p => p?.team === t.team && Number.isSafeInteger(p.id) && typeof p.name === "string" && p.name)) {
+    const pool = new Map(players.map(p => [p.id, p]));
+    if (pool.size === players.length) {
+      t.players = pool;
+      t.ids = [...pool.keys()].sort((a, b) => a - b);
+    }
+  }
+}
+let roPoll, roRequest;
+function roStopRefresh() {
+  clearTimeout(roPoll);
+  roRequest?.abort();
+  $("roStart").disabled = false;
+  $("roStart").textContent = "Start";
+}
+async function roRefresh(t, opening = false) {
+  roStopRefresh();
+  const waiting = () => game === "roster" && !onHub && !$("view-roster").hidden && !document.hidden &&
+    mode !== "archive" && t && S.roster.target === t && !S.roster.endsAt && !S.roster.over;
+  if (!API_ON || !waiting()) return;
+  const controller = roRequest = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5500);
+  if (opening) {
+    $("roStart").disabled = true;
+    $("roStart").textContent = "Checking lineup…";
+  }
+  try {
+    const response = await fetch(API + "/api/roster/lineup?team=" + encodeURIComponent(t.team),
+      {cache: "no-store", credentials: "omit", signal: controller.signal});
+    if (!response.ok) return;
+    const data = await response.json();
+    if (controller.signal.aborted || !waiting()) return;
+    roApplyLatest(t, data);
+    roSource(t);
+    G.roster.render(t, S.roster);
+  } catch {
+    // The last successful lineup remains playable offline.
+  } finally {
+    clearTimeout(timeout);
+    if (roRequest === controller) {
+      roRequest = null;
+      $("roStart").disabled = false;
+      $("roStart").textContent = "Start";
+      if (waiting()) roPoll = setTimeout(() => roRefresh(t), 15000);
+    }
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  if (game === "roster") roRefresh(S.roster.target);
+});
 function rosterFallbackLayout(t) {
-  const players = t.ids.map(id => BYID.get(id)).filter(Boolean);
+  const players = t.ids.map(id => roPlayer(t, id)).filter(Boolean);
   const forwards = players.filter(p => p.pos !== "D" && p.pos !== "G").sort(roPlayerSort);
   const defense = players.filter(p => p.pos === "D").sort(roPlayerSort);
   const goalies = players.filter(p => p.pos === "G").sort(roPlayerSort);
@@ -4806,19 +4886,19 @@ function rosterFallbackLayout(t) {
   return { lines, pairs, goalies: goalieSlots, extras, source: null };
 }
 function rosterLayout(t) {
-  const live = ROSTER_LINEUPS[t.team];
+  const live = t.lineup || ROSTER_LINEUPS[t.team];
   if (!live || !Array.isArray(live.f) || !Array.isArray(live.d) || !Array.isArray(live.g)) return rosterFallbackLayout(t);
   const allowed = new Set(t.ids), used = new Set();
   const get = id => {
     if (!id || !allowed.has(id)) return null;
-    const p = BYID.get(id);
+    const p = roPlayer(t, id);
     if (p) used.add(id);
     return p || null;
   };
   const lines = Array.from({ length: 4 }, (_, i) => (live.f[i] || []).slice(0, 3).map(get));
   const pairs = Array.from({ length: 3 }, (_, i) => (live.d[i] || []).slice(0, 2).map(get));
   const goalies = (live.g || []).slice(0, 2).map(get);
-  const extras = t.ids.filter(id => !used.has(id)).map(id => BYID.get(id)).filter(Boolean).sort(roPlayerSort);
+  const extras = t.ids.filter(id => !used.has(id)).map(id => roPlayer(t, id)).filter(Boolean).sort(roPlayerSort);
   return { lines, pairs, goalies, extras, source: live };
 }
 let roTimer = null, roMemory = null, roFreshId = null;
@@ -4835,7 +4915,7 @@ G.roster = {
   },
   random() { const team = pick(RO_TEAMS); return { team, ids: rosterOf(team), rid: Math.random() }; },
   tid: t => t.rid ? `${t.team}:${t.rid}` : `${t.team}:${hash(t.ids.join(","))}`,
-  player: t => BYID.get(t.ids[0]),
+  player: t => roPlayer(t, t.ids[0]),
   score: (t, g) => g.filter(x => x !== "END").length,
   isWin: () => false,
   isDone(t, g) { return g.includes("END") || this.score(t, g) >= t.ids.length; },
@@ -4864,15 +4944,8 @@ G.roster = {
     if (saved && saved.key === this.clockKey(t)) st.endsAt = saved.endsAt;
     $("roLogo").src = logo(t.team);
     $("roTeam").textContent = teamName(t.team);
-    $("roTotal").textContent = t.ids.length;
-    const live = ROSTER_LINEUPS[t.team];
-    if (live && live.date) {
-      const day = new Date(live.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
-      const place = live.home ? "vs" : "at";
-      $("roSource").textContent = `Lineup from ${day} ${place} ${teamName(live.opp)} · ${live.method === "shifts" ? "5-on-5 shift combinations" : "players dressed / TOI order"}`;
-    } else {
-      $("roSource").textContent = "Last-game line data unavailable · using position-based roster layout";
-    }
+    roSource(t);
+    roRefresh(t, true);
     $("roInput").value = "";
     $("roMsg").textContent = "";
     $("roBoard").innerHTML = "";
@@ -4937,6 +5010,7 @@ function roTick() {
 function roStart() {
   const st = S.roster;
   if (game !== "roster" || !st.target || st.over || st.endsAt) return;
+  roStopRefresh();
   globalThis.SweaterAnalytics?.beginRound();
   st.endsAt = Date.now() + RO_SECONDS * 1000;
   const rec = { key: G.roster.clockKey(st.target), endsAt: st.endsAt };
@@ -4966,7 +5040,7 @@ function roEnter() {
   if (!t || st.over || !st.endsAt) return;
   const q = nameKey($("roInput").value);
   if (!q) return;
-  const players = t.ids.map(i => BYID.get(i)).filter(Boolean);
+  const players = t.ids.map(i => roPlayer(t, i)).filter(Boolean);
   let p = players.find(x => nameKey(x.name) === q);
   if (!p) {
     const byLast = players.filter(x => { const parts = nameKey(x.name).split(" ");
@@ -6310,6 +6384,7 @@ function leaveGame(g) {
   $("unlimited").disabled = false;
   if (["benchboss", "teammatetrail"].includes(g)) cgCleanup();
   if (g === "whoscored") $("wsVideo").pause();
+  if (g === "roster") roStopRefresh();
   if (g === "deepcut") dcCleanup();
   if (g === "edgerush") edgeRushCancelAnimation();
   if (g === "overtime" && overtimeRun) endArcade("overtime",true);
@@ -10324,7 +10399,7 @@ const searches = [makeSearch("guess", "opts"), makeSearch("slGuess", "slOpts"),
                   makeSearch("jyGuess", "jyOpts"), makeSearch("fsGuess", "fsOpts", id => id, () => [...BYID.values()].sort((a,b) => a.name.localeCompare(b.name))),
                   makeSearch("phGuess", "phOpts"),
                   makeSearch("wsGuess", "wsOpts", id => id, () => [...BYID.values()].filter(p => p.pos !== "G").sort((a,b) => a.name.localeCompare(b.name))),
-                  makeSearch("roInput", "roOpts", id => id, () => PLAYERS, p => roAccept(p), p => posName(p)),
+                  makeSearch("roInput", "roOpts", id => id, roSearchPlayers, p => roAccept(p), p => posName(p)),
                   makeSearch("cgGridGuess", "cgGridOpts", id => id, () => cgSearchPlayers('grid'), p => cgSearchChoose('grid',p), cgSearchMeta),
                   makeSearch("cgTrailGuess", "cgTrailOpts", id => id, () => cgSearchPlayers('teammatetrail'), p => cgSearchChoose('teammatetrail',p), cgSearchMeta)];
 // kept for easy testing from the console
@@ -12323,7 +12398,6 @@ def _infer_game_lineups(game):
     """Infer both clubs' four lines / three pairs from one completed game's 5-on-5 shifts."""
     game_id = int(game["id"])
     box = get_json(BOXSCORE_API.format(game=game_id), timeout=25)
-    shifts = get_json(SHIFT_API.format(game=game_id), timeout=25).get("data", [])
     stats = box.get("playerByGameStats") or {}
     side_info = {}
     for side in ("homeTeam", "awayTeam"):
@@ -12338,6 +12412,8 @@ def _infer_game_lineups(game):
         d_ids = [int(r["playerId"]) for r in sorted(defense, key=lambda r: (-_clock_seconds(r.get("toi")), int(r.get("playerId") or 0))) if r.get("playerId")]
         g_rows = sorted(goalies, key=lambda r: (not bool(r.get("starter")), -_clock_seconds(r.get("toi")), int(r.get("playerId") or 0)))
         g_ids = [int(r["playerId"]) for r in g_rows if r.get("playerId")]
+        if not f_ids or not d_ids or not g_ids:
+            raise ValueError(f"Incomplete box score for {team} in game {game_id}")
         positions = {int(r["playerId"]): r.get("position") or "" for r in forwards + defense if r.get("playerId")}
         toi = {int(r["playerId"]): _clock_seconds(r.get("toi")) for r in forwards + defense if r.get("playerId")}
         side_info[team] = {
@@ -12347,6 +12423,14 @@ def _infer_game_lineups(game):
 
     if len(side_info) != 2:
         return {}
+
+    # A completed box score can arrive before the shift chart. Use its TOI
+    # order now and retry the chart on the next build.
+    try:
+        shifts = get_json(SHIFT_API.format(game=game_id), timeout=25).get("data") or []
+    except (OSError, ValueError) as exc:
+        print(f"  Shift chart unavailable for {game_id} ({exc}), using box score.", file=sys.stderr)
+        shifts = []
 
     skater_team = {}
     for team, info in side_info.items():
@@ -12448,7 +12532,8 @@ def fetch_roster_lineups():
             if old:
                 result[team] = old
             continue
-        if old and int(old.get("game") or 0) == int(game["id"]):
+        if old and (old.get("date", "") > game["gameDate"] or
+                    (int(old.get("game") or 0) == int(game["id"]) and old.get("method") == "shifts")):
             result[team] = old
         else:
             needs.setdefault(int(game["id"]), game)
@@ -12466,7 +12551,7 @@ def fetch_roster_lineups():
                     print(f"  Lineup shift lookup failed: {e}", file=sys.stderr)
                     continue
                 for team, lineup in lineups.items():
-                    if team in latest and int(latest[team]["id"]) == game_id:
+                    if team not in result and team in latest and int(latest[team]["id"]) == game_id:
                         result[team] = lineup
 
     # Keep a previously successful lineup when the newest feed is temporarily unavailable.
@@ -12474,8 +12559,8 @@ def fetch_roster_lineups():
         result.setdefault(team, old)
     try:
         LINEUP_CACHE.write_text(json.dumps({"v": 1, "teams": result}, ensure_ascii=False, indent=1), encoding="utf-8")
-    except Exception:
-        pass
+    except OSError as exc:
+        print(f"  Couldn't save lineup cache ({exc})", file=sys.stderr)
     shifts = sum(1 for v in result.values() if v.get("method") == "shifts")
     print(f"  {stamp()} Last-game lineups ready for {len(result)} clubs ({shifts} from 5-on-5 shift overlap).")
     return result
@@ -14758,7 +14843,6 @@ def main():
     grid_popularity = load_grid_popularity(args.api_url)
     games, extras, roster_extras = update_schedule(players, today, roster_players, goal_clips, grid_popularity)
     embedded = players + extras
-    roster_embedded = list({p["id"]: p for p in roster_players + roster_extras}.values())
     for g, (start, window) in games.items():
         print(f"Daily {g}: {len(window)} days in this page" + (f", Daily #1 was {start}." if start else " (not available)."))
 
@@ -14811,7 +14895,8 @@ def main():
         "/*__GOAL_CLIPS__*/[]": esc(goal_clips),
         "<!--__GOAL_YEARS__-->": goal_clip_year_range(goal_clips),
         "/*__PLAYERS__*/[]": esc(embedded),
-        "/*__ROSTER_PLAYERS__*/[]": esc(roster_embedded),
+        "/*__ROSTER_PLAYERS__*/[]": esc(roster_players),
+        "/*__ROSTER_ARCHIVE__*/[]": esc(roster_extras),
         "/*__ROSTER_LINEUPS__*/{}": esc(roster_lineups),
         "/*__EDGE_DATA__*/[]": esc(edge_data),
         "/*__TEAM_HISTORY__*/{}": esc(team_history),

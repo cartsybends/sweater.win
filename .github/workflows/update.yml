@@ -40,11 +40,15 @@ on:
       - "tests/face_swap*"
       - "tests/frontend_regressions.cjs"
       - "tests/current_team_refresh.py"
+      - "tests/roster_recall.py"
+      - "tests/roster_recall.mjs"
+      - "backend/src/roster-lineup.mjs"
       - "tests/who_scored_batches.py"
       - "tests/who_scored_leaderboard.mjs"
       - ".github/workflows/update.yml"
 
 permissions:
+  actions: read               # check that the Pages artifact is visible before deployment
   contents: write             # persist generated schedules/caches back to the repo
   pages: write
   id-token: write
@@ -73,7 +77,7 @@ jobs:
         run: python tools/team_games/update_careers.py
 
       - name: Refresh verified Grid team appearances
-        run: python -B tools/community_games/refresh_grid.py
+        run: python -B tools/community_games/refresh_grid.py --allow-cached
 
       - name: Build the game from NHL.com
         run: python build_sweater.py --quiet --out site/index.html --site-url "${{ vars.SITE_URL }}" --api-url "${{ vars.API_URL }}"
@@ -141,6 +145,8 @@ jobs:
         run: |
           node tests/frontend_regressions.cjs
           python tests/current_team_refresh.py
+          python -B tests/roster_recall.py
+          node tests/roster_recall.mjs
 
       - name: Check team mini-games and verified career order
         run: |
@@ -248,10 +254,26 @@ jobs:
             git push
           fi
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
+        id: upload
         with:
           path: site
 
+      # Pages can see zero artifacts just after a successful upload.
+      - name: Wait for the Pages artifact to appear
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          for delay in 1 2 4 8 16; do
+            sleep "$delay"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+              --jq '.artifacts[].id' | grep -Fxq "$ARTIFACT_ID"; then
+              exit 0
+            fi
+          done
+          echo "::warning::Artifact listing delayed. Trying the Pages deployment directly."
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
