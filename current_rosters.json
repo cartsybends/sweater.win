@@ -804,11 +804,6 @@
   "team": "TBL",
   "number": 17
  },
- "8476453": {
-  "name": "Nikita Kucherov",
-  "team": "TBL",
-  "number": 86
- },
  "8482518": {
   "name": "Lucas Mercuri",
   "team": "TBL",
@@ -1333,6 +1328,11 @@
   "name": "Brenden Dillon",
   "team": "NJD",
   "number": 5
+ },
+ "8482194": {
+  "name": "Ethan Edwards",
+  "team": "NJD",
+  "number": 73
  },
  "8476462": {
   "name": "Dougie Hamilton",
@@ -2444,6 +2444,11 @@
   "team": "MIN",
   "number": 97
  },
+ "8483478": {
+  "name": "Rieger Lorenz",
+  "team": "MIN",
+  "number": 61
+ },
  "8477446": {
   "name": "Michael McCarron",
   "team": "MIN",
@@ -3249,6 +3254,11 @@
   "team": "CGY",
   "number": 32
  },
+ "8485012": {
+  "name": "Kirill Zarubin",
+  "team": "CGY",
+  "number": 40
+ },
  "8479638": {
   "name": "Justin Brazeau",
   "team": "EDM",
@@ -3293,11 +3303,6 @@
   "name": "Mattias Janmark",
   "team": "EDM",
   "number": 13
- },
- "8479368": {
-  "name": "Max Jones",
-  "team": "EDM",
-  "number": 46
  },
  "8478472": {
   "name": "Mathieu Joseph",
