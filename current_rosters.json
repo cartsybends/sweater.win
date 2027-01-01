@@ -374,11 +374,6 @@
   "team": "DET",
   "number": 54
  },
- "8476434": {
-  "name": "John Gibson",
-  "team": "DET",
-  "number": 36
- },
  "8478470": {
   "name": "Samuel Montembeault",
   "team": "DET",
@@ -754,11 +749,6 @@
   "team": "OTT",
   "number": 35
  },
- "8481720": {
-  "name": "Nick Abruzzese",
-  "team": "TBL",
-  "number": 80
- },
  "8478519": {
   "name": "Anthony Cirelli",
   "team": "TBL",
@@ -818,11 +808,6 @@
   "name": "Sam O'Reilly",
   "team": "TBL",
   "number": 23
- },
- "8481592": {
-  "name": "Jakob Pelletier",
-  "team": "TBL",
-  "number": 22
  },
  "8478010": {
   "name": "Brayden Point",
@@ -1409,6 +1394,11 @@
   "team": "NYI",
   "number": 12
  },
+ "8480853": {
+  "name": "Liam Foudy",
+  "team": "NYI",
+  "number": 43
+ },
  "8482476": {
   "name": "Emil Heineman",
   "team": "NYI",
@@ -1458,6 +1448,11 @@
   "name": "Tony DeAngelo",
   "team": "NYI",
   "number": 77
+ },
+ "8483448": {
+  "name": "Isaiah George",
+  "team": "NYI",
+  "number": 36
  },
  "8477018": {
   "name": "Ben Hutton",
@@ -1558,11 +1553,6 @@
   "name": "Gabe Perreault",
   "team": "NYR",
   "number": 94
- },
- "8479390": {
-  "name": "Taylor Raddysh",
-  "team": "NYR",
-  "number": 14
  },
  "8482460": {
   "name": "Matt Rempe",
@@ -3344,6 +3334,11 @@
   "team": "EDM",
   "number": 2
  },
+ "8477384": {
+  "name": "Joshua Brown",
+  "team": "EDM",
+  "number": 44
+ },
  "8475218": {
   "name": "Mattias Ekholm",
   "team": "EDM",
@@ -3503,11 +3498,6 @@
   "name": "Anton Forsberg",
   "team": "LAK",
   "number": 31
- },
- "8484857": {
-  "name": "Carter George",
-  "team": "LAK",
-  "number": 70
  },
  "8475311": {
   "name": "Darcy Kuemper",
@@ -3949,6 +3939,11 @@
   "team": "VGK",
   "number": 48
  },
+ "8482125": {
+  "name": "Alexander Holtz",
+  "team": "VGK",
+  "number": 10
+ },
  "8479353": {
   "name": "Brett Howden",
   "team": "VGK",
@@ -3974,11 +3969,6 @@
   "team": "VGK",
   "number": 95
  },
- "8480007": {
-  "name": "Jonas Rondbjerg",
-  "team": "VGK",
-  "number": 46
- },
  "8475913": {
   "name": "Mark Stone",
   "team": "VGK",
@@ -3998,11 +3988,6 @@
   "name": "Noah Hanifin",
   "team": "VGK",
   "number": 15
- },
- "8485138": {
-  "name": "Viliam Kmec",
-  "team": "VGK",
-  "number": 74
  },
  "8478468": {
   "name": "Jeremy Lauzon",
