@@ -6401,67 +6401,6 @@
     }
    ]
   },
-  "8481167": {
-   "id": 8481167,
-   "season": "20252026",
-   "shot": 86.62,
-   "speed": 21.14,
-   "bursts20": 14,
-   "miles": 2.71,
-   "distance": 74.95,
-   "total": 28,
-   "hd": 2,
-   "mid": 3,
-   "long": 16,
-   "hdPct": 0.0,
-   "midPct": 0.0,
-   "longPct": 0.0625,
-   "oz": 0.4104,
-   "nz": 0.1859,
-   "dz": 0.4038,
-   "areas": [
-    {
-     "area": "R Point",
-     "shots": 8,
-     "pct": null
-    },
-    {
-     "area": "Center Point",
-     "shots": 5,
-     "pct": null
-    },
-    {
-     "area": "Outside R",
-     "shots": 4,
-     "pct": null
-    },
-    {
-     "area": "L Point",
-     "shots": 3,
-     "pct": null
-    },
-    {
-     "area": "Beyond Red Line",
-     "shots": 2,
-     "pct": null
-    },
-    {
-     "area": "R Circle",
-     "shots": 2,
-     "pct": null
-    },
-    {
-     "area": "Crease",
-     "shots": 1,
-     "pct": null
-    },
-    {
-     "area": "High Slot",
-     "shots": 1,
-     "pct": null
-    }
-   ]
-  },
   "8478136": {
    "id": 8478136,
    "season": "20252026",
@@ -21580,6 +21519,37 @@
     }
    ]
   },
+  "8483448": {
+   "id": 8483448,
+   "season": "20252026",
+   "shot": 76.66,
+   "speed": 21.49,
+   "bursts20": 3,
+   "miles": 2.55,
+   "distance": 8.1,
+   "total": 2,
+   "hd": 0,
+   "mid": 1,
+   "long": 1,
+   "hdPct": 0.0,
+   "midPct": 0.0,
+   "longPct": 0.0,
+   "oz": 0.3768,
+   "nz": 0.1775,
+   "dz": 0.4457,
+   "areas": [
+    {
+     "area": "L Circle",
+     "shots": 1,
+     "pct": null
+    },
+    {
+     "area": "L Point",
+     "shots": 1,
+     "pct": null
+    }
+   ]
+  },
   "8476419": {
    "id": 8476419,
    "season": "20252026",
@@ -21759,6 +21729,32 @@
     {
      "area": "Beyond Red Line",
      "shots": 2,
+     "pct": null
+    }
+   ]
+  },
+  "8480853": {
+   "id": 8480853,
+   "season": "20252026",
+   "shot": 77.91,
+   "speed": 21.1,
+   "bursts20": 2,
+   "miles": 1.83,
+   "distance": 1.83,
+   "total": 1,
+   "hd": 0,
+   "mid": 1,
+   "long": 0,
+   "hdPct": 0.0,
+   "midPct": 0.0,
+   "longPct": 0.0,
+   "oz": 0.3755,
+   "nz": 0.1968,
+   "dz": 0.4277,
+   "areas": [
+    {
+     "area": "High Slot",
+     "shots": 1,
      "pct": null
     }
    ]
@@ -36238,6 +36234,67 @@
     }
    ]
   },
+  "8482125": {
+   "id": 8482125,
+   "season": "20252026",
+   "shot": 89.04,
+   "speed": 21.6,
+   "bursts20": 26,
+   "miles": 3.09,
+   "distance": 54.67,
+   "total": 30,
+   "hd": 13,
+   "mid": 6,
+   "long": 7,
+   "hdPct": 0.1538,
+   "midPct": 0.0,
+   "longPct": 0.1429,
+   "oz": 0.4046,
+   "nz": 0.1879,
+   "dz": 0.4075,
+   "areas": [
+    {
+     "area": "Low Slot",
+     "shots": 8,
+     "pct": null
+    },
+    {
+     "area": "Crease",
+     "shots": 5,
+     "pct": null
+    },
+    {
+     "area": "L Circle",
+     "shots": 3,
+     "pct": null
+    },
+    {
+     "area": "R Point",
+     "shots": 3,
+     "pct": null
+    },
+    {
+     "area": "Center Point",
+     "shots": 2,
+     "pct": null
+    },
+    {
+     "area": "L Point",
+     "shots": 2,
+     "pct": null
+    },
+    {
+     "area": "Outside R",
+     "shots": 2,
+     "pct": null
+    },
+    {
+     "area": "R Circle",
+     "shots": 2,
+     "pct": null
+    }
+   ]
+  },
   "8483890": {
    "id": 8483890,
    "season": "20252026",
@@ -39838,120 +39895,63 @@
     }
    ]
   },
-  "8480853": {
-   "id": 8480853,
+  "8482691": {
+   "id": 8482691,
    "season": "20252026",
-   "shot": 77.91,
-   "speed": 21.1,
-   "bursts20": 2,
-   "miles": 1.83,
-   "distance": 1.83,
-   "total": 1,
-   "hd": 0,
-   "mid": 1,
-   "long": 0,
-   "hdPct": 0.0,
-   "midPct": 0.0,
+   "shot": 88.91,
+   "speed": 21.33,
+   "bursts20": 20,
+   "miles": 2.78,
+   "distance": 125.47,
+   "total": 65,
+   "hd": 19,
+   "mid": 24,
+   "long": 14,
+   "hdPct": 0.1053,
+   "midPct": 0.0833,
    "longPct": 0.0,
-   "oz": 0.3755,
-   "nz": 0.1968,
-   "dz": 0.4277,
-   "areas": [
-    {
-     "area": "High Slot",
-     "shots": 1,
-     "pct": null
-    }
-   ]
-  },
-  "8483448": {
-   "id": 8483448,
-   "season": "20252026",
-   "shot": 76.66,
-   "speed": 21.49,
-   "bursts20": 3,
-   "miles": 2.55,
-   "distance": 8.1,
-   "total": 2,
-   "hd": 0,
-   "mid": 1,
-   "long": 1,
-   "hdPct": 0.0,
-   "midPct": 0.0,
-   "longPct": 0.0,
-   "oz": 0.3768,
-   "nz": 0.1775,
-   "dz": 0.4457,
-   "areas": [
-    {
-     "area": "L Circle",
-     "shots": 1,
-     "pct": null
-    },
-    {
-     "area": "L Point",
-     "shots": 1,
-     "pct": null
-    }
-   ]
-  },
-  "8482125": {
-   "id": 8482125,
-   "season": "20252026",
-   "shot": 89.04,
-   "speed": 21.6,
-   "bursts20": 26,
-   "miles": 3.09,
-   "distance": 54.67,
-   "total": 30,
-   "hd": 13,
-   "mid": 6,
-   "long": 7,
-   "hdPct": 0.1538,
-   "midPct": 0.0,
-   "longPct": 0.1429,
-   "oz": 0.4046,
-   "nz": 0.1879,
-   "dz": 0.4075,
+   "oz": 0.3886,
+   "nz": 0.1646,
+   "dz": 0.4468,
    "areas": [
     {
      "area": "Low Slot",
-     "shots": 8,
-     "pct": null
-    },
-    {
-     "area": "Crease",
-     "shots": 5,
+     "shots": 15,
      "pct": null
     },
     {
      "area": "L Circle",
-     "shots": 3,
+     "shots": 13,
      "pct": null
     },
     {
-     "area": "R Point",
-     "shots": 3,
+     "area": "High Slot",
+     "shots": 7,
      "pct": null
     },
     {
      "area": "Center Point",
-     "shots": 2,
+     "shots": 5,
      "pct": null
     },
     {
      "area": "L Point",
-     "shots": 2,
+     "shots": 5,
      "pct": null
     },
     {
-     "area": "Outside R",
-     "shots": 2,
+     "area": "Crease",
+     "shots": 4,
      "pct": null
     },
     {
      "area": "R Circle",
-     "shots": 2,
+     "shots": 4,
+     "pct": null
+    },
+    {
+     "area": "R Point",
+     "shots": 4,
      "pct": null
     }
    ]

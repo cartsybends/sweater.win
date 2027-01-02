@@ -924,6 +924,11 @@
   "team": "TOR",
   "number": 20
  },
+ "8482691": {
+  "name": "Aatu Räty",
+  "team": "TOR",
+  "number": 26
+ },
  "8478458": {
   "name": "Jack Roslovic",
   "team": "TOR",
@@ -3219,11 +3224,6 @@
   "team": "CGY",
   "number": 71
  },
- "8481167": {
-  "name": "Brayden Pachal",
-  "team": "CGY",
-  "number": 94
- },
  "8484768": {
   "name": "Zayne Parekh",
   "team": "CGY",
@@ -3743,11 +3743,6 @@
   "name": "Yaroslav Askarov",
   "team": "SJS",
   "number": 30
- },
- "8477480": {
-  "name": "Eric Comrie",
-  "team": "SJS",
-  "number": 1
  },
  "8477968": {
   "name": "Alex Nedeljkovic",
